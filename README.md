@@ -9,6 +9,10 @@
 
 <img src="images/qr.png" alt="요기조기 QR 코드" width="180">
 
+## 패치노트
+
+버전별로 바뀐 점은 [patch-notes](patch-notes/) 폴더에 있습니다. 최신 : [v2.1.1](patch-notes/v2.1.1.md)
+
 ## 실행 방법
 
 - 압축을 풀고 `index.html`을 브라우저로 열면 바로 동작합니다.
@@ -74,6 +78,7 @@ js/theme.js     가장 먼저 실행 (Trusted Types 보안 정책, 다크 모드
 js/story.js     일정을 스토리 이미지로 저장
 SECURITY.md  .well-known/security.txt   보안 설계와 취약점 제보 연락처
 tests/          보안 자동 테스트
+patch-notes/    버전별 패치노트
 manifest.webmanifest  sw.js   웹앱 설정
 ```
 
