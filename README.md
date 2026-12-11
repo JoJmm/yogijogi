@@ -11,7 +11,7 @@ HTML, CSS, 자바스크립트를 사용했고 날씨와 미세먼지는 무료 �
 
 ## 패치노트
 
-버전별로 바뀐 점은 [patch-notes](patch-notes/) 폴더에 있습니다. 최신 : [v2.2.1](patch-notes/v2.2.1.md)
+버전별로 바뀐 점은 [patch-notes](patch-notes/) 폴더에 있습니다. 최신 : [v2.2.2](patch-notes/v2.2.2.md)
 
 ## 실행 방법
 

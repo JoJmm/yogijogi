@@ -21,7 +21,7 @@
     }
   };
   window.KTGStore = store;
-  var VERSION = "2.2.1";  /* scripts/release.py가 바꿈 */
+  var VERSION = "2.2.2";  /* scripts/release.py가 바꿈 */
   window.KTG_VERSION = VERSION;
   var NOTES_URL = "https://github.com/JoJmm/yogijogi/tree/main/patch-notes";
 

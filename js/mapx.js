@@ -32,11 +32,16 @@
   function placeById(id) { for (var i = 0; i < D.places.length; i++) if (D.places[i].id === id) return D.places[i]; return null; }
 
   /* ---------- 지도 그리기 ---------- */
-  var land = "", depth = "", anchors = "", lights = "";
-  MAP.areas.forEach(function (a) { depth += '<path d="' + a.d + '"/>'; });
+  var land = "", depth = "", shore = "", anchors = "", lights = "";
   ORDER.forEach(function (k) {
-    var paths = MAP.areas.filter(function (a) { return a.group === k; }).map(function (a) { return '<path d="' + a.d + '"/>'; }).join("");
-    land += '<g class="mx-r" data-r="' + k + '" tabindex="0" role="button" aria-label="' + esc(R[k].name) + ' 권역 둘러보기">' + paths + '</g>';
+    var areas = MAP.areas.filter(function (a) { return a.group === k; });
+    var plain = areas.map(function (a) { return '<path d="' + a.d + '"/>'; }).join("");
+    /* 권역마다 색 : 땅(lp) 위에 빛 그라데이션(sh)을 한 겹 덮어 입체감 */
+    land += '<g class="mx-r" data-r="' + k + '" tabindex="0" role="button" aria-label="' + esc(R[k].name) + ' 권역 둘러보기">' +
+      areas.map(function (a) { return '<path class="lp" d="' + a.d + '"/>'; }).join("") +
+      areas.map(function (a) { return '<path class="sh" d="' + a.d + '"/>'; }).join("") + '</g>';
+    depth += '<g data-r="' + k + '">' + plain + '</g>';
+    shore += plain;
   });
   D.places.forEach(function (p) {
     var q = pt(p);
@@ -44,9 +49,15 @@
     lights += '<g class="mx-light"><circle class="halo" cx="' + q.x.toFixed(1) + '" cy="' + q.y.toFixed(1) + '" r="9"/><circle cx="' + q.x.toFixed(1) + '" cy="' + q.y.toFixed(1) + '" r="3.2"/></g>';
   });
   svg.innerHTML =
+    /* 빛 : 왼쪽 위에서 비추는 느낌 (나라 전체에 하나로 이어지게 지도 좌표 기준) */
+    '<defs><linearGradient id="mxShade" gradientUnits="userSpaceOnUse" x1="60" y1="40" x2="470" y2="640">' +
+    '<stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/>' +
+    '<stop offset="1" stop-color="#000" stop-opacity="0.16"/></linearGradient></defs>' +
     '<g class="mx-sea" aria-hidden="true"><text x="485" y="280">동해</text><text x="45" y="320">서해</text><text x="330" y="545">남해</text></g>' +
     /* 두께 : 같은 모양을 아래로 몇 겹 깔아서 지도가 떠 있는 판처럼 보이게 */
-    '<g class="mx-depth" aria-hidden="true"><g class="d4">' + depth + '</g><g class="d3">' + depth + '</g><g class="d2">' + depth + '</g><g class="d1">' + depth + '</g></g>' +
+    /* 얕은 바다 : 해안을 따라 밝은 띠 */
+    '<g class="mx-shore" aria-hidden="true">' + shore + '</g>' +
+    '<g class="mx-depth" aria-hidden="true"><g class="d3">' + depth + '</g><g class="d2">' + depth + '</g><g class="d1">' + depth + '</g></g>' +
     '<g class="mx-land">' + land + '</g>' +
     '<g class="mx-lights" aria-hidden="true">' + lights + '</g>' +
     '<text class="mx-isle" x="521" y="119" aria-hidden="true">울릉도</text>' +
@@ -55,7 +66,7 @@
   /* 권역별 영역 (확대할 범위) : 권역 육지 전체 + 여유 (인천 먼 섬은 빼고 계산) */
   ORDER.forEach(function (k) {
     var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    $all('.mx-r[data-r="' + k + '"] path', svg).forEach(function (path, i) {
+    $all('.mx-r[data-r="' + k + '"] path.lp', svg).forEach(function (path, i) {
       var area = MAP.areas.filter(function (a) { return a.group === k; })[i];
       if (area && area.id === "incheon") return;
       var b = path.getBBox();
@@ -71,7 +82,7 @@
   var ALLPTS = [];
   ORDER.forEach(function (k) {
     var pts = [];
-    $all('.mx-r[data-r="' + k + '"] path', svg).forEach(function (path, i) {
+    $all('.mx-r[data-r="' + k + '"] path.lp', svg).forEach(function (path, i) {
       var area = MAP.areas.filter(function (a) { return a.group === k; })[i];
       var len = path.getTotalLength(), n = Math.max(12, Math.min(60, Math.round(len / 25)));
       for (var j = 0; j < n; j++) {
@@ -192,7 +203,7 @@
   function square(p, z) { var q = pt(p); return [{ x: q.x - z / 2, y: q.y - z / 2 }, { x: q.x + z / 2, y: q.y - z / 2 }, { x: q.x - z / 2, y: q.y + z / 2 }, { x: q.x + z / 2, y: q.y + z / 2 }]; }
   function target(stage) {
     if (stage === "nation") return fit3D(ALLPTS, freeArea(false), "nation", 0.96);
-    if (stage === "region") return fit3D(R[state.region].pts, freeArea(true), "region", isNarrow() ? 0.86 : 0.8, !isNarrow());
+    if (stage === "region") return fit3D(R[state.region].pts, freeArea(true), "region", isNarrow() ? 0.7 : 0.6, !isNarrow());
     var p = placeById(state.place), r = R[p.region], z = Math.min(r.box.w, r.box.h) * 0.45;
     return fit3D(square(p, z), freeArea(true), "place");
   }
@@ -263,7 +274,7 @@
   function toNation(ms) {
     hideCard(); closePlace(true);
     setStage("nation");
-    $all(".mx-r", svg).forEach(function (g) { g.classList.remove("on", "dim"); g.setAttribute("tabindex", "0"); });
+    $all(".mx-r, .mx-depth [data-r]", svg).forEach(function (g) { g.classList.remove("on", "dim"); });
     $all(".mx-pin", pinBox).forEach(function (b) { b.classList.remove("show"); b.tabIndex = -1; });
     panel.classList.remove("open");
     setTimeout(function () { if (state.stage === "nation") panel.hidden = true; }, 400);
@@ -280,7 +291,7 @@
     hideCard(); closePlace(state.stage === "place" && state.region === k ? false : true);
     var same = state.region === k && state.stage !== "nation";
     setStage("region"); state.region = k; state.place = null;
-    $all(".mx-r", svg).forEach(function (g) {
+    $all(".mx-r, .mx-depth [data-r]", svg).forEach(function (g) {
       var on = g.getAttribute("data-r") === k;
       g.classList.toggle("on", on); g.classList.toggle("dim", !on);
     });
@@ -302,8 +313,10 @@
     }).join("");
     var fests = r.fests.map(function (f) { return '<li><b>' + esc(f.name) + '</b><small>' + f.months.join("·") + '월 · ' + esc(f.place) + '</small></li>'; }).join("");
     panel.innerHTML =
-      '<p class="mx-k">REGION 0' + r.no + ' · ' + EN[r.key] + '</p>' +
-      '<h2 class="mx-h" id="mx-panel-title" tabindex="-1">' + esc(r.name) + '</h2>' +
+      '<div class="mx-ph"><button type="button" class="mx-backbtn" data-act="nation" aria-label="전국 지도로 돌아가기">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<div class="mx-pt"><p class="mx-k">REGION 0' + r.no + ' · ' + EN[r.key] + '</p>' +
+      '<h2 class="mx-h" id="mx-panel-title" tabindex="-1">' + esc(r.name) + '</h2></div></div>' +
       '<dl class="mx-stats"><div><dt>여행지</dt><dd>' + r.places.length + '</dd></div><div><dt>음식</dt><dd>' + r.foods.length + '</dd></div><div><dt>축제</dt><dd>' + r.fests.length + '</dd></div></dl>' +
       '<p class="mx-desc">' + esc(r.desc) + '</p>' +
       '<p class="mx-sub">가볼 곳</p>' +
@@ -312,8 +325,7 @@
       }).join("") + '</ul>' +
       (foods ? '<p class="mx-sub">먹어 볼 것</p><div class="mx-foods">' + foods + '</div>' : "") +
       (fests ? '<p class="mx-sub">축제</p><ul class="mx-fests">' + fests + '</ul>' : "") +
-      '<div class="mx-btns"><button type="button" class="mx-btn line" data-act="nation">← 전국 지도</button>' +
-      '<a class="mx-btn" href="regions.html#' + r.key + '">권역 자세히</a></div>';
+      '<div class="mx-btns"><a class="mx-btn" href="regions.html#' + r.key + '">' + esc(r.name) + ' 여행지 자세히 보기</a></div>';
     panel.scrollTop = 0;
   }
 
