@@ -60,6 +60,5 @@
   d.setAttribute("data-theme", t);
   var a = get("ktg-a11y") || {};
   if (a.font === "lg" || a.font === "xl") d.setAttribute("data-font", a.font);
-  if (a.contrast === true) d.setAttribute("data-contrast", "high");
   if (a.motion === true) d.setAttribute("data-motion", "reduce");
 })();

@@ -78,7 +78,7 @@
   var tools = el("div", { class: "tools" });
   tools.innerHTML =
     '<button type="button" class="tool-btn" id="btn-search" aria-label="검색 (Ctrl+K)" title="검색 (Ctrl+K)">' + ICON.search + '</button>' +
-    '<button type="button" class="tool-btn" id="btn-view" aria-label="보기 설정 (글자 크기, 고대비)" title="보기 설정" aria-haspopup="dialog" aria-controls="view-panel" aria-expanded="false">' + ICON.view + '</button>' +
+    '<button type="button" class="tool-btn" id="btn-view" aria-label="보기 설정 (글자 크기, 움직임 줄이기)" title="보기 설정" aria-haspopup="dialog" aria-controls="view-panel" aria-expanded="false">' + ICON.view + '</button>' +
     '<button type="button" class="tool-btn" id="btn-theme" aria-label="다크 모드 전환" title="다크 모드">' + ICON.moon + '</button>' +
     '<button type="button" class="tool-btn fav-tool" id="btn-fav" aria-label="즐겨찾기 목록" title="즐겨찾기" aria-haspopup="dialog" aria-controls="fav-panel" aria-expanded="false">' + ICON.heart + '<span class="badge" id="fav-count" hidden>0</span></button>' +
     '<a class="cta" href="planner.html">내 플래너</a>';
@@ -111,16 +111,16 @@
     store.set("ktg-theme", next);
   });
 
-  /* ---------- 보기 설정 (접근성) : 글자 크기, 고대비, 움직임 줄이기 ----------
+  /* ---------- 보기 설정 (접근성) : 글자 크기, 움직임 줄이기, 다크 모드 ----------
      설정은 브라우저에 저장되고, theme.js가 다음 방문 때 화면이 그려지기 전에 먼저 적용합니다. */
   var A11Y_KEY = "ktg-a11y";
   function a11yGet() {
     var a = store.get(A11Y_KEY, {}) || {};
-    return { font: a.font === "lg" || a.font === "xl" ? a.font : "md", contrast: a.contrast === true, motion: a.motion === true };
+    return { font: a.font === "lg" || a.font === "xl" ? a.font : "md", motion: a.motion === true };
   }
   function a11yApply(a) {
     if (a.font === "md") doc.removeAttribute("data-font"); else doc.setAttribute("data-font", a.font);
-    if (a.contrast) doc.setAttribute("data-contrast", "high"); else doc.removeAttribute("data-contrast");
+    doc.removeAttribute("data-contrast");  /* 고대비 기능은 v2.1.2에서 빼고 홈 기본 화면에 반영 */
     if (a.motion) doc.setAttribute("data-motion", "reduce"); else doc.removeAttribute("data-motion");
     $all('#view-panel .vp-seg button').forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-font") === a.font ? "true" : "false"); });
     $all('#view-panel [role="switch"][data-k]').forEach(function (b) {
@@ -142,8 +142,6 @@
       '<button type="button" data-font="md" aria-pressed="true"><span class="s1">가</span>보통</button>' +
       '<button type="button" data-font="lg" aria-pressed="false"><span class="s2">가</span>크게</button>' +
       '<button type="button" data-font="xl" aria-pressed="false"><span class="s3">가</span>아주 크게</button></div>' +
-    '<div class="vp-row"><span class="vp-txt" id="vp-c"><b>고대비</b><small>글자와 테두리를 더 진하게, 링크에 밑줄</small></span>' +
-      '<button type="button" class="vp-switch" role="switch" data-k="contrast" aria-labelledby="vp-c" aria-checked="false"><i></i></button></div>' +
     '<div class="vp-row"><span class="vp-txt" id="vp-m"><b>움직임 줄이기</b><small>자동 슬라이드와 애니메이션 멈춤</small></span>' +
       '<button type="button" class="vp-switch" role="switch" data-k="motion" aria-labelledby="vp-m" aria-checked="false"><i></i></button></div>' +
     '<div class="vp-row"><span class="vp-txt" id="vp-d"><b>다크 모드</b><small>어두운 화면으로 눈부심 줄이기</small></span>' +
@@ -180,7 +178,7 @@
       if (k === "dark") { if (themeBtn) themeBtn.click(); return; }
       a[k] = !a[k];
     } else if (e.target.closest(".vp-reset")) {
-      a = { font: "md", contrast: false, motion: false };
+      a = { font: "md", motion: false };
     } else return;
     store.set(A11Y_KEY, a);
     a11yApply(a);

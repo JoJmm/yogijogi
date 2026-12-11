@@ -1,6 +1,6 @@
 /* 요기조기 - 서비스 워커
    한 번 열어 본 페이지와 사진은 저장해 두었다가 인터넷이 끊겨도 보여 줍니다. */
-var CACHE = "ktg-v13";
+var CACHE = "ktg-v14";
 var CORE = ["./", "index.html", "regions.html", "food.html", "festival.html", "tips.html", "planner.html", "css/style.css", "css/pro.css", "css/yogi.css", "css/font.css", "js/theme.js", "js/data.js", "js/app.js", "js/home.js", "js/map-data.js", "js/regions.js", "js/food.js", "js/festival.js", "js/tips.js", "js/planner.js", "js/story.js", "manifest.webmanifest", "images/favicon.svg", "images/icon-192.png"];
 
 self.addEventListener("install", function (e) {
