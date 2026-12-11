@@ -29,4 +29,4 @@
 - [ ] 다크 모드, 고대비, 글자 크게
 - [ ] `tests/sec_test.py` 보안 테스트 통과
 - [ ] 콘솔 오류 없음
-- [ ] `sw.js` CACHE 이름 올림 (css·js를 바꾼 경우)
+- [ ] `python3 scripts/release.py 버전` 실행 (사이트 파일을 바꾼 경우)

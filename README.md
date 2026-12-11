@@ -11,7 +11,7 @@
 
 ## 패치노트
 
-버전별로 바뀐 점은 [patch-notes](patch-notes/) 폴더에 있습니다. 최신 : [v2.1.2](patch-notes/v2.1.2.md)
+버전별로 바뀐 점은 [patch-notes](patch-notes/) 폴더에 있습니다. 최신 : [v2.1.3](patch-notes/v2.1.3.md)
 
 ## 실행 방법
 
@@ -80,6 +80,7 @@ js/story.js     일정을 스토리 이미지로 저장
 SECURITY.md  .well-known/security.txt   보안 설계와 취약점 제보 연락처
 tests/          보안 자동 테스트
 patch-notes/    버전별 패치노트
+scripts/release.py   새 버전 올릴 때 버전·캐시 이름·파일 주소를 한 번에 바꾸는 스크립트
 manifest.webmanifest  sw.js   웹앱 설정
 ```
 

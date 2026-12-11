@@ -2176,3 +2176,8 @@ body.home .site-header .tool-btn:hover { background: rgba(0, 0, 0, 0.4); }
     linear-gradient(0deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 40%),
     rgba(0, 0, 0, 0.32);
 }
+
+/* 버전 표시 */
+.vp-ver { margin-top: 10px; color: var(--muted); font-size: 12px; text-align: center; }
+.vp-ver a, .site-footer .ver a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.site-footer .ver { opacity: 0.8; }

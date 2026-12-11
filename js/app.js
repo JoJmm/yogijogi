@@ -21,6 +21,9 @@
     }
   };
   window.KTGStore = store;
+  var VERSION = "2.1.3";  /* scripts/release.py가 바꿈 */
+  window.KTG_VERSION = VERSION;
+  var NOTES_URL = "https://github.com/JoJmm/yogijogi/tree/main/patch-notes";
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -147,6 +150,7 @@
     '<div class="vp-row"><span class="vp-txt" id="vp-d"><b>다크 모드</b><small>어두운 화면으로 눈부심 줄이기</small></span>' +
       '<button type="button" class="vp-switch" role="switch" data-k="dark" aria-labelledby="vp-d" aria-checked="false"><i></i></button></div>' +
     '<button type="button" class="vp-reset">처음 설정으로</button>' +
+    '<p class="vp-ver">요기조기 v' + VERSION + ' · <a href="' + NOTES_URL + '" target="_blank" rel="noopener noreferrer">패치노트</a></p>' +
     '</div>';
   document.body.appendChild(viewPanel);
   var viewLast = null, viewBtn = $("#btn-view");
@@ -186,6 +190,10 @@
   document.addEventListener("click", function (e) { if (!viewPanel.hidden && !e.target.closest("#btn-view")) closeView(true); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !viewPanel.hidden) closeView(); });
   a11yApply(a11yGet());
+
+  /* 푸터에 현재 버전 (업데이트가 반영됐는지 바로 확인할 수 있게) */
+  var fb = $(".footer-bottom");
+  if (fb) fb.appendChild(el("p", { class: "ver" }, '요기조기 v' + VERSION + ' · <a href="' + NOTES_URL + '" target="_blank" rel="noopener noreferrer">패치노트</a>'));
 
   /* ---------- 3. 모바일 메뉴 (체크박스 방식에 접근성 보강) ---------- */
   var burger = $(".hamburger");
@@ -829,6 +837,21 @@
 
   /* ---------- 11. 웹앱 (웹 서버에서 열었을 때만) ---------- */
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-    addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    /* updateViaCache none : sw.js를 브라우저 캐시 없이 매번 확인해서 새 버전을 바로 알아챔 */
+    /* 새 서비스 워커가 들어왔는데 지금 화면이 예전 버전이면 새로고침을 권함 */
+    var hadController = !!navigator.serviceWorker.controller, told = false;
+    navigator.serviceWorker.addEventListener("message", function (e) {
+      var v = e.data && e.data.version;
+      if (told || typeof v !== "string" || !/^\d+\.\d+\.\d+$/.test(v) || v === VERSION) return;
+      told = true;
+      toast("새 버전이 나왔어요 (v" + v + ")", { text: "새로고침", onClick: function () { location.reload(); } });
+    });
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController) { hadController = true; return; }
+      if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage("version");
+    });
+    addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) { reg.update(); }).catch(function () {});
+    });
   }
 })();
