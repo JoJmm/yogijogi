@@ -1,0 +1,7 @@
+# 요기조기 보안 연락처 (RFC 9116)
+Contact: https://github.com/JoJmm/yogijogi/security/advisories/new
+Contact: https://github.com/JoJmm/yogijogi/issues
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: ko, en
+Policy: https://github.com/JoJmm/yogijogi/blob/main/SECURITY.md
+Canonical: https://jojmm.github.io/yogijogi/.well-known/security.txt

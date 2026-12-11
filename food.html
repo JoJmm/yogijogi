@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 보안 : 콘텐츠 보안 정책(CSP). 우리 사이트 파일과 날씨 API만 허용, 인라인 스크립트·스타일 금지 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://archive-api.open-meteo.com https://air-quality-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types default yogi-inert">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="전주 비빔밥, 부산 돼지국밥, 춘천 닭갈비 등 지역별 대표 음식 소개">
+  <meta name="theme-color" content="#214E34">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="요기조기 | 이번엔 요기, 다음엔 조기">
+  <meta property="og:description" content="지역별 여행지, 지역 음식, 계절 축제, 여행 팁과 나만의 여행 플래너까지 한 곳에서.">
+  <meta property="og:image" content="images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="js/theme.js"></script>
+  <title>음식 | 요기조기</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pro.css">
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/yogi.css">
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="logo" aria-label="요기조기 홈">요기조기</a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="hamburger" aria-label="메뉴 열기"><span></span></label>
+
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul>
+          <li class="only-m"><a href="index.html">홈</a></li>
+          <li class="has-sub">
+            <a href="regions.html">여행지</a>
+            <ul class="sub">
+              <li><a href="regions.html#seoul">서울·경기</a></li>
+              <li><a href="regions.html#gangwon">강원</a></li>
+              <li><a href="regions.html#chungcheong">충청</a></li>
+              <li><a href="regions.html#jeolla">전라</a></li>
+              <li><a href="regions.html#gyeongsang">경상</a></li>
+              <li><a href="regions.html#jeju">제주</a></li>
+            </ul>
+          </li>
+          <li><a href="food.html" class="active">음식</a></li>
+          <li><a href="festival.html">계절·축제</a></li>
+          <li><a href="tips.html">여행 팁</a></li>
+          <li class="only-m"><a href="planner.html">내 플래너</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero photo hero-food">
+      <div class="inner">
+        <h1 class="fade-up">음식</h1>
+        <p class="fade-up delay-1">그 동네에 가면 꼭 먹어야 할 13가지</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="inner">
+        <p class="hint">사진을 누르면 크게 열리면서 자세한 설명이 나와요. 하트를 누르면 즐겨찾기에 담겨요.</p>
+
+        <!-- 라디오 버튼으로 만든 탭 (CSS :checked 선택자로 전환) -->
+        <input type="radio" name="food-tab" id="tab-all" class="tab-radio" checked>
+        <input type="radio" name="food-tab" id="tab-rice" class="tab-radio">
+        <input type="radio" name="food-tab" id="tab-meat" class="tab-radio">
+        <input type="radio" name="food-tab" id="tab-noodle" class="tab-radio">
+        <input type="radio" name="food-tab" id="tab-snack" class="tab-radio">
+
+        <div class="tab-labels">
+          <label for="tab-all">전체</label>
+          <label for="tab-rice">밥·국물</label>
+          <label for="tab-meat">고기·생선</label>
+          <label for="tab-noodle">면</label>
+          <label for="tab-snack">간식</label>
+        </div>
+
+        <div class="tab-panels">
+          <!-- 밥·국물 -->
+          <section id="panel-rice" class="tab-panel">
+            <h2 class="panel-title">밥·국물</h2>
+            <div class="flip-grid">
+              <article class="flip" id="food-jeonju-bibimbap" data-fav="food:jeonju-bibimbap">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img loading="lazy" decoding="async" src="images/food-jeonju-bibimbap.jpg" alt="놋그릇에 담긴 전주 비빔밥">
+                    <div class="flip-name"><h3>전주 비빔밥</h3><span>전북 전주</span></div>
+                  </div>
+                  <div class="flip-back">
+                    <h3>전주 비빔밥</h3>
+                    <p>사골 육수로 지은 밥 위에 콩나물, 나물, 육회, 황포묵 등 다양한 고명을 올리고 고추장에 비벼 먹습니다. 놋그릇에 담아 내는 것이 특징입니다.</p>
+                    <p class="where">추천 : 전주 한옥마을 주변</p>
+                  </div>
+                </div>
+              </article>
+              <article class="flip" id="food-busan-dwaeji-gukbap" data-fav="food:busan-dwaeji-gukbap">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img loading="lazy" decoding="async" src="images/food-busan-dwaeji-gukbap.jpg" alt="뚝배기에 담긴 돼지국밥">
+                    <div class="flip-name"><h3>돼지국밥</h3><span>부산</span></div>
+                  </div>
+                  <div class="flip-back">
+                    <h3>돼지국밥</h3>
+                    <p>돼지 뼈를 오래 고아 낸 뽀얀 국물에 수육과 밥을 말아 먹습니다. 새우젓과 부추무침으로 간을 맞추는 부산의 대표 서민 음식입니다.</p>
+                    <p class="where">추천 : 부산역, 서면 일대</p>
+                  </div>
+                </div>
+              </article>
+              <article class="flip" id="food-gangneung-sundubu" data-fav="food:gangneung-sundubu">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img loading="lazy" decoding="async" src="images/food-gangneung-sundubu.jpg" alt="강릉 초당순두부">
+                    <div class="flip-name"><h3>초당순두부</h3><span>강원 강릉</span></div>
+                  </div>
+                  <div class="flip-back">
+                    <h3>초당순두부</h3>
+                    <p>동해 바닷물을 간수로 써서 만든 부드럽고 고소한 순두부입니다. 맑게 먹거나 얼큰한 짬뽕순두부로도 즐깁니다.</p>
+                    <p class="where">추천 : 강릉 초당순두부마을</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 고기·생선 -->
+          <section id="panel-meat" class="tab-panel">
+            <h2 class="panel-title">고기·생선</h2>
+            <div class="flip-grid">
+              <article class="flip" id="food-chuncheon-dakgalbi" data-fav="food:chuncheon-dakgalbi">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img loading="lazy" decoding="async" src="images/food-chuncheon-dakgalbi.jpg" alt="철판에 볶는 춘천 닭갈비">
+                    <div class="flip-name"><h3>닭갈비</h3><span>강원 춘천</span></div>
+                  </div>
+                  <div class="flip-back">
+                    <h3>춘천 닭갈비</h3>
+                    <p>양념한 닭고기를 양배추, 고구마, 떡과 함께 큰 철판에 볶아 먹습니다. 다 먹은 뒤 남은 양념에 밥을 볶는 것이 필수 코스입니다.</p>
+                    <p class="where">추천 : 춘천 명동 닭갈비골목</p>
+                  </div>
+                </div>
+              </article>
+              <article class="flip" id="food-andong-jjimdak" data-fav="food:andong-jjimdak">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img loading="lazy" decoding="async" src="images/food-andong-jjimdak.jpg" alt="안동찜닭">
+                    <div class="flip-name"><h3>안동찜닭</h3><span>경북 안동</span></div>
+                  </div>
+                  <div class="flip-back">
+                    <h3>안동찜닭</h3>
+                    <p>닭고기에 감자, 당면, 채소를 넣고 간장 양념으로 졸인 요리입니다. 달고 짭짤한 양념에 매콤한 고추가 어우러집니다.</p>
+                    <p class="where">추천 : 안동 구시장 찜닭골목</p>
+                  </div>
+                </div>
+              </article>
+              <article class="flip" id="food-jeju-heukdwaeji" data-fav="food:jeju-heukdwaeji">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img loading="lazy" decoding="async" src="images/food-jeju-heukdwaeji.jpg" alt="숯불에 굽는 제주 흑돼지">
+                    <div class="flip-name"><h3>흑돼지구이</h3><span>제주</span></div>
+                  </div>
+                  <div class="flip-back">
+                    <h3>제주 흑돼지</h3>
+                    <p>두툼하게 썬 흑돼지를 숯불에 구워 멸치젓(멜젓)에 찍어 먹습니다. 쫄깃한 식감과 고소한 비계가 특징입니다.</p>
+                    <p class="where">추천 : 제주시 흑돼지거리</p>
+                  </div>
+                </div>
+              </article>
+              <article class="flip" id="food-jeju-galchi-jorim" data-fav="food:jeju-galchi-jorim">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img loading="lazy" decoding="async" src="images/food-jeju-galchi-jorim.jpg" alt="긴 냄비에 담긴 제주 통갈치조림 한상">
+                    <div class="flip-name"><h3>갈치조림</h3><span>제주</span></div>
+                  </div>
+                  <div class="flip-back">
+                    <h3>제주 갈치조림</h3>
+                    <p>제주 바다에서 잡은 은갈치를 무, 감자와 함께 매콤한 양념에 졸인 요리입니다. 갈치를 자르지 않고 길게 통째로 졸여 내는 통갈치조림도 인기입니다.</p>
+                    <p class="where">추천 : 제주 서귀포 일대</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 면 -->
+          <section id="panel-noodle" class="tab-panel">
+            <h2 class="panel-title">면</h2>
+            <div class="flip-grid">
+              <article class="flip" id="food-busan-milmyeon" data-fav="food:busan-milmyeon">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img loading="lazy" decoding="async" src="images/food-busan-milmyeon.jpg" alt="부산 밀면">
+                    <div class="flip-name"><h3>밀면</h3><span>부산</span></div>
+                  </div>
+                  <div class="flip-back">
+                    <h3>부산 밀면</h3>
+                    <p>한국전쟁 때 피란민들이 메밀 대신 밀가루로 냉면을 만들어 먹은 데서 시작되었습니다. 시원한 육수의 물밀면과 매콤한 비빔밀면이 있습니다.</p>
+                    <p class="where">추천 : 부산 전역</p>
+                  </div>
+                </div>
+              </article>
+              <article class="flip" id="food-jeju-gogi-guksu" data-fav="food:jeju-gogi-guksu">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img loading="lazy" decoding="async" src="images/food-jeju-gogi-guksu.jpg" alt="제주 고기국수">
+                    <div class="flip-name"><h3>고기국수</h3><span>제주</span></div>
+                  </div>
+                  <div class="flip-back">
+                    <h3>제주 고기국수</h3>
+                    <p>돼지 뼈로 우린 진한 육수에 중면을 말고 두툼한 돼지고기 수육을 올린 국수입니다.</p>
+                    <p class="where">추천 : 제주시 국수거리</p>
+                  </div>
+                </div>
+              </article>
+              <article class="flip" id="food-chuncheon-makguksu" data-fav="food:chuncheon-makguksu">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img loading="lazy" decoding="async" src="images/food-chuncheon-makguksu.jpg" alt="춘천 막국수">
+                    <div class="flip-name"><h3>막국수</h3><span>강원 춘천</span></div>
+                  </div>
+                  <div class="flip-back">
+                    <h3>춘천 막국수</h3>
+                    <p>메밀로 뽑은 면에 양념장과 동치미 국물을 곁들여 먹습니다. 닭갈비와 함께 춘천을 대표하는 음식입니다.</p>
+                    <p class="where">추천 : 춘천 시내 막국수집</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 간식 -->
+          <section id="panel-snack" class="tab-panel">
+            <h2 class="panel-title">간식</h2>
+            <div class="flip-grid">
+              <article class="flip" id="food-busan-ssiat-hotteok" data-fav="food:busan-ssiat-hotteok">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img loading="lazy" decoding="async" src="images/food-busan-ssiat-hotteok.jpg" alt="견과류가 든 씨앗호떡">
+                    <div class="flip-name"><h3>씨앗호떡</h3><span>부산 남포동</span></div>
+                  </div>
+                  <div class="flip-back">
+                    <h3>씨앗호떡</h3>
+                    <p>기름에 튀기듯 구운 호떡을 반으로 갈라 해바라기씨 같은 견과류를 가득 채웁니다. 남포동 BIFF광장의 명물입니다.</p>
+                    <p class="where">추천 : 부산 BIFF광장</p>
+                  </div>
+                </div>
+              </article>
+              <article class="flip" id="food-gyeongju-hwangnam-ppang" data-fav="food:gyeongju-hwangnam-ppang">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img loading="lazy" decoding="async" src="images/food-gyeongju-hwangnam-ppang.jpg" alt="경주 황남빵">
+                    <div class="flip-name"><h3>황남빵</h3><span>경북 경주</span></div>
+                  </div>
+                  <div class="flip-back">
+                    <h3>황남빵</h3>
+                    <p>경주 황남동에서 시작된 팥빵입니다. 얇은 껍질 안에 달지 않은 팥소가 가득 차 있어 선물용으로도 인기입니다.</p>
+                    <p class="where">추천 : 경주 황리단길 주변</p>
+                  </div>
+                </div>
+              </article>
+              <article class="flip" id="food-seoul-tteokbokki" data-fav="food:seoul-tteokbokki">
+                <div class="flip-inner">
+                  <div class="flip-front">
+                    <img loading="lazy" decoding="async" src="images/food-seoul-tteokbokki.jpg" alt="즉석 떡볶이">
+                    <div class="flip-name"><h3>즉석떡볶이</h3><span>서울 신당동</span></div>
+                  </div>
+                  <div class="flip-back">
+                    <h3>신당동 즉석떡볶이</h3>
+                    <p>떡, 어묵, 라면사리, 쫄면 등을 냄비에 넣고 식탁에서 바로 끓여 먹는 떡볶이입니다. 신당동에 떡볶이 골목이 있습니다.</p>
+                    <p class="where">추천 : 서울 신당동 떡볶이타운</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div class="footer-top">
+        <a href="index.html" class="logo">요기조기</a>
+        <nav class="footer-nav" aria-label="하단 메뉴">
+          <a href="regions.html">여행지</a>
+          <a href="food.html">음식</a>
+          <a href="festival.html">계절·축제</a>
+          <a href="tips.html">여행 팁</a>
+          <a href="planner.html">내 플래너</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>사진 한국관광공사 포토코리아 · 정보 참고 대한민국 구석구석 · 지도 MapSVG (CC BY 4.0)</p>
+        <p>&copy; 2026 요기조기</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" aria-label="맨 위로">↑</a>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/food.js"></script>
+</body>
+</html>

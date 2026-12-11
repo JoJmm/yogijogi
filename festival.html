@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 보안 : 콘텐츠 보안 정책(CSP). 우리 사이트 파일과 날씨 API만 허용, 인라인 스크립트·스타일 금지 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://archive-api.open-meteo.com https://air-quality-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types default yogi-inert">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="봄 벚꽃부터 겨울 얼음축제까지, 계절별 여행 포인트와 대표 축제 정리">
+  <meta name="theme-color" content="#214E34">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="요기조기 | 이번엔 요기, 다음엔 조기">
+  <meta property="og:description" content="지역별 여행지, 지역 음식, 계절 축제, 여행 팁과 나만의 여행 플래너까지 한 곳에서.">
+  <meta property="og:image" content="images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="js/theme.js"></script>
+  <title>계절·축제 | 요기조기</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pro.css">
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/yogi.css">
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="logo" aria-label="요기조기 홈">요기조기</a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="hamburger" aria-label="메뉴 열기"><span></span></label>
+
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul>
+          <li class="only-m"><a href="index.html">홈</a></li>
+          <li class="has-sub">
+            <a href="regions.html">여행지</a>
+            <ul class="sub">
+              <li><a href="regions.html#seoul">서울·경기</a></li>
+              <li><a href="regions.html#gangwon">강원</a></li>
+              <li><a href="regions.html#chungcheong">충청</a></li>
+              <li><a href="regions.html#jeolla">전라</a></li>
+              <li><a href="regions.html#gyeongsang">경상</a></li>
+              <li><a href="regions.html#jeju">제주</a></li>
+            </ul>
+          </li>
+          <li><a href="food.html">음식</a></li>
+          <li><a href="festival.html" class="active">계절·축제</a></li>
+          <li><a href="tips.html">여행 팁</a></li>
+          <li class="only-m"><a href="planner.html">내 플래너</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero photo hero-festival">
+      <div class="inner">
+        <h1 class="fade-up">계절·축제</h1>
+        <p class="fade-up delay-1">언제 떠나면 좋을지, 계절과 축제로 고르기</p>
+      </div>
+    </section>
+
+    <!-- 사계절 -->
+    <section class="section">
+      <div class="inner">
+        <div class="section-head">
+          <span class="eyebrow">FOUR SEASONS</span>
+          <h2>사계절 여행 포인트</h2>
+        </div>
+        <div class="season-grid">
+          <article class="season spring">
+            <figure><img loading="lazy" decoding="async" src="images/season-spring.jpg" alt="벚꽃 사이로 보이는 롯데월드타워"></figure>
+            <div class="season-body">
+              <h3>봄 (3~5월)</h3>
+              <p>남쪽부터 벚꽃이 피어 올라옵니다. 진해, 경주, 서울 여의도가 대표 명소입니다.</p>
+            </div>
+          </article>
+          <article class="season summer">
+            <figure><img loading="lazy" decoding="async" src="images/season-summer.jpg" alt="부산 광안리 해수욕장"></figure>
+            <div class="season-body">
+              <h3>여름 (6~8월)</h3>
+              <p>동해와 남해 해수욕장, 계곡이 붐빕니다. 7월 전후 장마 기간은 일정에 여유를 두세요.</p>
+            </div>
+          </article>
+          <article class="season autumn">
+            <figure><img loading="lazy" decoding="async" src="images/season-autumn.jpg" alt="단풍이 물든 가로수길"></figure>
+            <div class="season-body">
+              <h3>가을 (9~11월)</h3>
+              <p>여행하기 가장 좋은 날씨. 설악산을 시작으로 단풍이 남쪽으로 내려옵니다.</p>
+            </div>
+          </article>
+          <article class="season winter">
+            <figure><img loading="lazy" decoding="async" src="images/season-winter.jpg" alt="눈 덮인 전주 한옥마을"></figure>
+            <div class="season-body">
+              <h3>겨울 (12~2월)</h3>
+              <p>강원도의 눈꽃과 스키, 얼음낚시 축제가 열립니다. 동해 일출 여행도 인기입니다.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 대표 축제 표 -->
+    <section class="section section-alt">
+      <div class="inner">
+        <div class="section-head">
+          <span class="eyebrow">FESTIVAL</span>
+          <h2>계절별 대표 축제</h2>
+          <p>달력에서 달을 고르면 그 달에 열리는 축제만 모아 보여요. 사진을 누르면 크게 열려요.</p>
+        </div>
+        <div class="year-cal" role="group" aria-label="개최 월로 거르기"></div>
+        <p class="fest-info" aria-live="polite"></p>
+        <div class="fest-grid"></div>
+        <details class="table-toggle">
+          <summary>표로 한눈에 보기</summary>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>대한민국 대표 지역 축제 (개최 시기는 매년 조금씩 달라집니다)</caption>
+            <thead>
+              <tr>
+                <th scope="col">축제명</th>
+                <th scope="col">시기</th>
+                <th scope="col">장소</th>
+                <th scope="col">특징</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-id="fest-jinhae" data-months="3,4" data-season="spring">
+                <th scope="row">진해군항제</th>
+                <td><span class="tag tag-red">봄</span> 3월 말~4월 초</td>
+                <td>경남 창원시 진해구</td>
+                <td>국내 최대 규모의 벚꽃 축제</td>
+              </tr>
+              <tr data-id="fest-hampyeong" data-months="4,5" data-season="spring">
+                <th scope="row">함평나비대축제</th>
+                <td><span class="tag tag-red">봄</span> 4~5월</td>
+                <td>전남 함평군</td>
+                <td>나비와 봄꽃을 주제로 한 생태 축제</td>
+              </tr>
+              <tr data-id="fest-boryeong" data-months="7" data-season="summer">
+                <th scope="row">보령머드축제</th>
+                <td><span class="tag tag-sky">여름</span> 7월</td>
+                <td>충남 보령시 대천해수욕장</td>
+                <td>머드를 이용한 체험과 놀이</td>
+              </tr>
+              <tr data-id="fest-busansea" data-months="8" data-season="summer">
+                <th scope="row">부산바다축제</th>
+                <td><span class="tag tag-sky">여름</span> 8월</td>
+                <td>부산 해수욕장 일대</td>
+                <td>해변 공연과 다양한 물놀이 행사</td>
+              </tr>
+              <tr data-id="fest-biff" data-months="9,10" data-season="autumn">
+                <th scope="row">부산국제영화제</th>
+                <td><span class="tag tag-gold">가을</span> 9~10월</td>
+                <td>부산 영화의전당 일대</td>
+                <td>아시아를 대표하는 국제 영화제</td>
+              </tr>
+              <tr data-id="fest-andong" data-months="9,10" data-season="autumn">
+                <th scope="row">안동국제탈춤페스티벌</th>
+                <td><span class="tag tag-gold">가을</span> 9~10월</td>
+                <td>경북 안동시</td>
+                <td>하회별신굿탈놀이와 세계 각국의 탈춤 공연</td>
+              </tr>
+              <tr data-id="fest-jinju" data-months="10" data-season="autumn">
+                <th scope="row">진주남강유등축제</th>
+                <td><span class="tag tag-gold">가을</span> 10월</td>
+                <td>경남 진주시 남강 일대</td>
+                <td>강 위를 수놓는 수만 개의 등불</td>
+              </tr>
+              <tr data-id="fest-hwacheon" data-months="1" data-season="winter">
+                <th scope="row">화천산천어축제</th>
+                <td><span class="tag tag-jade">겨울</span> 1월</td>
+                <td>강원 화천군</td>
+                <td>꽁꽁 언 강 위에서 즐기는 얼음낚시</td>
+              </tr>
+              <tr data-id="fest-taebaek" data-months="1,2" data-season="winter">
+                <th scope="row">태백산눈축제</th>
+                <td><span class="tag tag-jade">겨울</span> 1~2월</td>
+                <td>강원 태백시</td>
+                <td>대형 눈 조각과 겨울 산행</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        </details>
+        <p class="notice">※ 정확한 날짜와 프로그램은 각 축제 공식 홈페이지나 대한민국 구석구석에서 꼭 확인하세요.</p>
+
+        <details class="photo-credits">
+          <summary>축제 사진 출처</summary>
+          <ul><li>진해군항제 : Sam Ng -LP, <a href="https://commons.wikimedia.org/wiki/File:Jinhae(%E9%8E%AE%E6%B5%B7)_Cherry_Blossom_(6930760068).jpg" target="_blank" rel="noopener noreferrer">위키미디어 공용</a>, CC BY-SA 2.0</li><li>함평나비대축제 : Piotrus, <a href="https://commons.wikimedia.org/wiki/File:Hampyeong_butterfly_festival_007.JPG" target="_blank" rel="noopener noreferrer">위키미디어 공용</a>, CC BY-SA 3.0</li><li>보령머드축제 : Stinkie Pinkie, <a href="https://commons.wikimedia.org/wiki/File:Boryeong_Mud_Festival_2008.jpg" target="_blank" rel="noopener noreferrer">위키미디어 공용</a>, CC BY 2.0</li><li>부산바다축제 : Busan Metropolitan city, <a href="https://commons.wikimedia.org/wiki/File:Busan_Sea_Festival.jpg" target="_blank" rel="noopener noreferrer">위키미디어 공용</a>, CC BY-SA 4.0</li><li>부산국제영화제 (영화의전당) : 399scout, <a href="https://commons.wikimedia.org/wiki/File:Busan_Cinema_Center.jpg" target="_blank" rel="noopener noreferrer">위키미디어 공용</a>, CC BY-SA 4.0</li><li>안동국제탈춤페스티벌 : Robert, <a href="https://commons.wikimedia.org/wiki/File:Andong_Mask_Dance_Festival_2006-02.jpg" target="_blank" rel="noopener noreferrer">위키미디어 공용</a>, CC BY 3.0</li><li>진주남강유등축제 : Asfreeas, <a href="https://commons.wikimedia.org/wiki/File:Jinju_namgang_lantern_festival.jpg" target="_blank" rel="noopener noreferrer">위키미디어 공용</a>, CC BY 3.0</li><li>화천산천어축제 : Republic of Korea (Korea.net), <a href="https://commons.wikimedia.org/wiki/File:Hwacheon_Sancheoneo_Ice_Festival_01_(52620586388).jpg" target="_blank" rel="noopener noreferrer">위키미디어 공용</a>, CC BY-SA 2.0</li><li>태백산눈축제 : 칼빈500, <a href="https://commons.wikimedia.org/wiki/File:%ED%83%9C%EB%B0%B1%EC%82%B0%EB%88%88%EC%B6%95%EC%A0%9C2019(AMJ).jpg" target="_blank" rel="noopener noreferrer">위키미디어 공용</a>, CC BY-SA 3.0</li></ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- 월별 여행 달력 -->
+    <section class="section">
+      <div class="inner">
+        <div class="section-head">
+          <span class="eyebrow">CALENDAR</span>
+          <h2>월별 여행 달력</h2>
+          <p>이 시기에 가면 가장 좋은 풍경을 볼 수 있어요.</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <time>1월</time>
+            <h3>동해 해돋이와 얼음축제</h3>
+            <p>새해 일출 명소인 강릉 정동진, 포항 호미곶이 붐비고 강원 북부에서 얼음낚시 축제가 열립니다.</p>
+          </li>
+          <li>
+            <time>3~4월</time>
+            <h3>벚꽃 시즌</h3>
+            <p>제주와 남부 지방에서 시작해 서울까지 약 2~3주에 걸쳐 벚꽃이 피어 올라옵니다.</p>
+          </li>
+          <li>
+            <time>5월</time>
+            <h3>초록이 짙어지는 계절</h3>
+            <p>철쭉과 신록이 아름다워 산행과 섬 여행에 좋습니다. 보성 녹차밭도 이때 가장 푸릅니다.</p>
+          </li>
+          <li>
+            <time>7~8월</time>
+            <h3>바다와 계곡</h3>
+            <p>해수욕장이 개장하고 지역마다 여름 축제가 열립니다. 숙소는 일찍 예약하는 것이 좋습니다.</p>
+          </li>
+          <li>
+            <time>10~11월</time>
+            <h3>단풍과 억새</h3>
+            <p>설악산, 내장산 단풍과 순천만 갈대, 제주 오름의 억새가 절정을 이룹니다.</p>
+          </li>
+          <li>
+            <time>12~2월</time>
+            <h3>눈꽃과 겨울 스포츠</h3>
+            <p>평창, 정선 등 강원 지역 스키장이 문을 열고 덕유산, 한라산의 눈꽃 산행이 인기입니다.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div class="footer-top">
+        <a href="index.html" class="logo">요기조기</a>
+        <nav class="footer-nav" aria-label="하단 메뉴">
+          <a href="regions.html">여행지</a>
+          <a href="food.html">음식</a>
+          <a href="festival.html">계절·축제</a>
+          <a href="tips.html">여행 팁</a>
+          <a href="planner.html">내 플래너</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>사진 한국관광공사 포토코리아, 위키미디어 공용(축제 사진, 출처는 계절·축제 페이지) · 정보 참고 대한민국 구석구석 · 지도 MapSVG (CC BY 4.0)</p>
+        <p>&copy; 2026 요기조기</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" aria-label="맨 위로">↑</a>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/festival.js"></script>
+</body>
+</html>

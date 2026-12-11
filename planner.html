@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 보안 : 콘텐츠 보안 정책(CSP). 우리 사이트 파일과 날씨 API만 허용, 인라인 스크립트·스타일 금지 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://archive-api.open-meteo.com https://air-quality-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types default yogi-inert">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="즐겨찾기한 여행지와 음식을 Day별로 끌어다 놓아 나만의 여행 일정을 만들고, 인쇄하거나 링크로 공유하세요.">
+  <meta name="theme-color" content="#214E34">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="요기조기 | 이번엔 요기, 다음엔 조기">
+  <meta property="og:description" content="지역별 여행지, 지역 음식, 계절 축제, 여행 팁과 나만의 여행 플래너까지 한 곳에서.">
+  <meta property="og:image" content="images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="js/theme.js"></script>
+  <title>내 플래너 | 요기조기</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pro.css">
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/yogi.css">
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="logo" aria-label="요기조기 홈">요기조기</a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="hamburger" aria-label="메뉴 열기"><span></span></label>
+
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul>
+          <li class="only-m"><a href="index.html">홈</a></li>
+          <li class="has-sub">
+            <a href="regions.html">여행지</a>
+            <ul class="sub">
+              <li><a href="regions.html#seoul">서울·경기</a></li>
+              <li><a href="regions.html#gangwon">강원</a></li>
+              <li><a href="regions.html#chungcheong">충청</a></li>
+              <li><a href="regions.html#jeolla">전라</a></li>
+              <li><a href="regions.html#gyeongsang">경상</a></li>
+              <li><a href="regions.html#jeju">제주</a></li>
+            </ul>
+          </li>
+          <li><a href="food.html">음식</a></li>
+          <li><a href="festival.html">계절·축제</a></li>
+          <li><a href="tips.html">여행 팁</a></li>
+          <li class="only-m"><a href="planner.html" class="active">내 플래너</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero photo hero-planner">
+      <div class="inner">
+        <h1 class="fade-up">내 플래너</h1>
+        <p class="fade-up delay-1">즐겨찾기한 곳을 날짜별로 옮겨 나만의 일정 만들기</p>
+      </div>
+    </section>
+
+    <section class="section planner-section">
+      <div class="inner">
+        <div class="shared-banner" hidden></div>
+        <div class="planner-toolbar">
+          <label class="pl-title"><span class="sr-only">여행 이름</span><input id="plan-title" type="text" maxlength="40" placeholder="여행 이름 (예: 부산 2박 3일)"></label>
+          <div class="pl-actions">
+            <button type="button" class="btn btn-line" id="pl-add-day">+ Day 추가</button>
+            <button type="button" class="btn btn-line" id="pl-share">링크 복사</button>
+            <button type="button" class="btn btn-line" id="pl-story">이미지로 저장</button>
+            <button type="button" class="btn btn-line" id="pl-print">인쇄</button>
+            <button type="button" class="btn btn-line danger" id="pl-clear">비우기</button>
+          </div>
+        </div>
+
+        <div class="planner">
+          <aside class="pool" aria-labelledby="pool-title">
+            <h2 id="pool-title">즐겨찾기 <small id="pool-count"></small></h2>
+            <p class="pool-help">오른쪽 Day로 끌어다 놓거나 Day를 고르고 넣기를 누르세요. 화면 양쪽 끝으로 끌어다 놓으면 지워져요.</p>
+            <ul class="pool-list" data-drop="pool"></ul>
+
+          </aside>
+          <div class="days" aria-label="일정"></div>
+        </div>
+        <section class="route-box" aria-labelledby="route-title">
+          <div class="route-head">
+            <h2 id="route-title">동선 지도</h2>
+            <p>Day별로 넣은 순서대로 선을 이어요. 거리는 두 곳 사이의 직선 거리라 실제 이동 거리는 조금 더 길어요.</p>
+          </div>
+          <div class="route-wrap">
+            <div class="route-map-box"><svg class="route-map" role="img" aria-labelledby="route-title"></svg></div>
+            <div class="route-list" aria-live="polite"></div>
+          </div>
+        </section>
+        <noscript><p class="notice">플래너는 자바스크립트를 켜야 쓸 수 있어요.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div class="footer-top">
+        <a href="index.html" class="logo">요기조기</a>
+        <nav class="footer-nav" aria-label="하단 메뉴">
+          <a href="regions.html">여행지</a>
+          <a href="food.html">음식</a>
+          <a href="festival.html">계절·축제</a>
+          <a href="tips.html">여행 팁</a>
+          <a href="planner.html">내 플래너</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>사진 한국관광공사 포토코리아 · 정보 참고 대한민국 구석구석 · 지도 MapSVG (CC BY 4.0)</p>
+        <p>&copy; 2026 요기조기</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" aria-label="맨 위로">↑</a>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/map-data.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/story.js"></script>
+</body>
+</html>

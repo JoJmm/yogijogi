@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 보안 : 콘텐츠 보안 정책(CSP). 우리 사이트 파일과 날씨 API만 허용, 인라인 스크립트·스타일 금지 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://archive-api.open-meteo.com https://air-quality-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types default yogi-inert">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="서울부터 제주까지, 대한민국 지역별 여행지와 음식, 계절 축제, 여행 팁을 한눈에 보는 여행 가이드">
+  <meta name="theme-color" content="#214E34">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="요기조기 | 이번엔 요기, 다음엔 조기">
+  <meta property="og:description" content="지역별 여행지, 지역 음식, 계절 축제, 여행 팁과 나만의 여행 플래너까지 한 곳에서.">
+  <meta property="og:image" content="images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="js/theme.js"></script>
+  <title>요기조기 | 이번엔 요기, 다음엔 조기</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pro.css">
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/yogi.css">
+</head>
+<body id="top" class="home">
+  <a href="#main" class="skip-link">본문 바로가기</a>
+
+  <!-- 공통 헤더 -->
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="logo" aria-label="요기조기 홈">요기조기</a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="hamburger" aria-label="메뉴 열기"><span></span></label>
+
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul>
+          <li class="only-m"><a href="index.html" class="active">홈</a></li>
+          <li class="has-sub">
+            <a href="regions.html">여행지</a>
+            <ul class="sub">
+              <li><a href="regions.html#seoul">서울·경기</a></li>
+              <li><a href="regions.html#gangwon">강원</a></li>
+              <li><a href="regions.html#chungcheong">충청</a></li>
+              <li><a href="regions.html#jeolla">전라</a></li>
+              <li><a href="regions.html#gyeongsang">경상</a></li>
+              <li><a href="regions.html#jeju">제주</a></li>
+            </ul>
+          </li>
+          <li><a href="food.html">음식</a></li>
+          <li><a href="festival.html">계절·축제</a></li>
+          <li><a href="tips.html">여행 팁</a></li>
+          <li class="only-m"><a href="planner.html">내 플래너</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="home-main">
+    <section class="home-hero" aria-label="대표 여행지 사진">
+      <div class="hero-slides" aria-hidden="true"></div>
+      <div class="home-center">
+        <h1 class="fade-up"><span>이번엔 요기,</span> <span>다음엔 조기</span></h1>
+        <p class="fade-up delay-1">한국 구석구석, 가볼 만한 곳만 골라 담았어요.</p>
+        <div class="home-actions fade-up delay-2">
+          <a href="regions.html" class="pill pill-light">여행지 둘러보기</a>
+          <a href="#map" class="pill pill-glass" data-sheet="map">지도로 찾기</a>
+          <a href="#quiz" class="pill pill-glass" data-sheet="quiz">나랑 맞는 곳 찾기</a>
+        </div>
+      </div>
+      <a class="hero-place" href="regions.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="hero-cap" aria-live="polite"></span></a>
+      <a class="hero-month" href="regions.html"></a>
+    </section>
+
+    <!-- 지도 (홈에서 열리는 창) -->
+    <div class="sheet" id="sheet-map" role="dialog" aria-modal="true" aria-labelledby="map-title" aria-hidden="true">
+      <div class="sheet-panel">
+        <div class="sheet-head">
+          <h2 id="map-title">지도로 찾기</h2>
+          <button type="button" class="sheet-close" aria-label="닫기"></button>
+        </div>
+        <div class="map-wrap">
+          <div class="map-box">
+            <svg class="korea-map" role="group" aria-label="대한민국 권역 지도"></svg>
+            <div class="map-tip" hidden></div>
+          </div>
+          <div class="map-panel" aria-live="polite">
+            <p class="map-guide">권역을 누르면 그 지역의 여행지와 음식이 나와요.</p>
+            <div class="map-legend" role="group" aria-label="권역 선택"></div>
+            <div class="map-detail"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 여행지 찾기 퀴즈 (홈에서 열리는 창) -->
+    <div class="sheet" id="sheet-quiz" role="dialog" aria-modal="true" aria-labelledby="quiz-title" aria-hidden="true">
+      <div class="sheet-panel">
+        <div class="sheet-head">
+          <h2 id="quiz-title">나랑 맞는 곳 찾기</h2>
+          <button type="button" class="sheet-close" aria-label="닫기"></button>
+        </div>
+        <div class="quiz"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 공통 푸터 -->
+  <footer class="site-footer">
+    <div class="inner">
+      <div class="footer-top">
+        <a href="index.html" class="logo">요기조기</a>
+        <nav class="footer-nav" aria-label="하단 메뉴">
+          <a href="regions.html">여행지</a>
+          <a href="food.html">음식</a>
+          <a href="festival.html">계절·축제</a>
+          <a href="tips.html">여행 팁</a>
+          <a href="planner.html">내 플래너</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>사진 한국관광공사 포토코리아 · 정보 참고 대한민국 구석구석 · 지도 MapSVG (CC BY 4.0)</p>
+        <p>&copy; 2026 요기조기</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/map-data.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

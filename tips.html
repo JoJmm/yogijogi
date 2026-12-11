@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 보안 : 콘텐츠 보안 정책(CSP). 우리 사이트 파일과 날씨 API만 허용, 인라인 스크립트·스타일 금지 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://archive-api.open-meteo.com https://air-quality-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types default yogi-inert">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="국내 여행 교통수단, 유용한 앱, 준비물 체크리스트, 자주 묻는 질문 정리">
+  <meta name="theme-color" content="#214E34">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="요기조기 | 이번엔 요기, 다음엔 조기">
+  <meta property="og:description" content="지역별 여행지, 지역 음식, 계절 축제, 여행 팁과 나만의 여행 플래너까지 한 곳에서.">
+  <meta property="og:image" content="images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="js/theme.js"></script>
+  <title>여행 팁 | 요기조기</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pro.css">
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/yogi.css">
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="logo" aria-label="요기조기 홈">요기조기</a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="hamburger" aria-label="메뉴 열기"><span></span></label>
+
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul>
+          <li class="only-m"><a href="index.html">홈</a></li>
+          <li class="has-sub">
+            <a href="regions.html">여행지</a>
+            <ul class="sub">
+              <li><a href="regions.html#seoul">서울·경기</a></li>
+              <li><a href="regions.html#gangwon">강원</a></li>
+              <li><a href="regions.html#chungcheong">충청</a></li>
+              <li><a href="regions.html#jeolla">전라</a></li>
+              <li><a href="regions.html#gyeongsang">경상</a></li>
+              <li><a href="regions.html#jeju">제주</a></li>
+            </ul>
+          </li>
+          <li><a href="food.html">음식</a></li>
+          <li><a href="festival.html">계절·축제</a></li>
+          <li><a href="tips.html" class="active">여행 팁</a></li>
+          <li class="only-m"><a href="planner.html">내 플래너</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero photo hero-tips">
+      <div class="inner">
+        <h1 class="fade-up">여행 팁</h1>
+        <p class="fade-up delay-1">떠나기 전에 챙길 것들</p>
+      </div>
+    </section>
+
+    <!-- 교통 + 준비물 -->
+    <!-- 날씨 보고 짐 싸기 -->
+    <section class="section" id="weather">
+      <div class="inner">
+        <div class="section-head">
+          <span class="eyebrow">WEATHER</span>
+          <h2>날씨 보고 짐 싸기</h2>
+          <p>가는 곳과 날짜를 고르면 그곳 날씨를 보여 주고, 날씨에 맞게 준비물 목록을 바꿔 줘요.</p>
+        </div>
+        <form class="wx-form" novalidate>
+          <label class="wx-field"><span>어디로</span><select id="wx-place" required></select></label>
+          <label class="wx-field"><span>출발일</span><input type="date" id="wx-start" required></label>
+          <label class="wx-field"><span>기간</span><select id="wx-days"><option value="1">당일</option><option value="2">1박 2일</option><option value="3" selected>2박 3일</option><option value="4">3박 4일</option><option value="5">4박 5일</option><option value="7">6박 7일</option></select></label>
+          <button type="submit" class="btn btn-primary wx-go">날씨 보기</button>
+        </form>
+        <div class="wx-layout">
+          <div class="wx-result" aria-live="polite">
+            <div class="wx-empty">
+              <b>여행지와 날짜를 골라 보세요</b>
+              <p>16일 안의 날짜는 일기 예보를, 그보다 먼 날짜는 작년 같은 날의 실제 날씨를 보여 줘요.</p>
+            </div>
+          </div>
+          <aside class="checklist" id="checklist">
+            <h3>준비물 체크리스트</h3>
+            <ul>
+              <li><input type="checkbox" id="c1"><label for="c1">신분증 (기차·숙소·항공 탑승)</label></li>
+              <li><input type="checkbox" id="c2"><label for="c2">교통카드 또는 후불 교통 기능 카드</label></li>
+              <li><input type="checkbox" id="c3"><label for="c3">휴대폰 충전기와 보조배터리</label></li>
+              <li><input type="checkbox" id="c4"><label for="c4">오래 걸어도 편한 신발</label></li>
+              <li><input type="checkbox" id="c5"><label for="c5">접이식 우산 또는 양산</label></li>
+              <li><input type="checkbox" id="c6"><label for="c6">상비약 (소화제, 진통제, 밴드)</label></li>
+              <li><input type="checkbox" id="c7"><label for="c7">예약 내역 캡처 (기차표, 숙소)</label></li>
+              <li><input type="checkbox" id="c8"><label for="c8">계절에 맞는 겉옷</label></li>
+            </ul>
+          </aside>
+        </div>
+        <p class="wx-credit">날씨 정보 : <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0) · 대기질 : CAMS (Copernicus Atmosphere Monitoring Service) · 일출·일몰은 위치와 날짜로 직접 계산 · 예보는 바뀔 수 있으니 출발 직전에 한 번 더 확인하세요.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="transport">
+      <div class="inner">
+        <div class="section-head">
+          <span class="eyebrow">TRANSPORT</span>
+          <h2>어떻게 이동할까?</h2>
+        </div>
+        <div class="one-col">
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>교통수단별 특징</caption>
+              <thead>
+                <tr>
+                  <th scope="col">교통수단</th>
+                  <th scope="col">특징</th>
+                  <th scope="col">추천 상황</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">KTX·SRT</th>
+                  <td>서울~부산 약 2시간 30분</td>
+                  <td>대도시 사이 장거리 이동</td>
+                </tr>
+                <tr>
+                  <th scope="row">일반 열차</th>
+                  <td>ITX·무궁화호, 요금이 저렴</td>
+                  <td>느긋한 기차 여행</td>
+                </tr>
+                <tr>
+                  <th scope="row">고속·시외버스</th>
+                  <td>전국 곳곳을 잇는 노선</td>
+                  <td>기차역이 없는 지역</td>
+                </tr>
+                <tr>
+                  <th scope="row">국내선 항공</th>
+                  <td>김포·김해·청주 등 출발</td>
+                  <td>제주 여행</td>
+                </tr>
+                <tr>
+                  <th scope="row">지하철·버스</th>
+                  <td>교통카드로 환승 할인</td>
+                  <td>도시 안 이동</td>
+                </tr>
+                <tr>
+                  <th scope="row">렌터카</th>
+                  <td>일정이 자유로움</td>
+                  <td>제주, 강원 산간</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 유용한 앱 -->
+    <section class="section">
+      <div class="inner">
+        <div class="section-head">
+          <span class="eyebrow">APPS</span>
+          <h2>여행이 편해지는 앱</h2>
+        </div>
+        <div class="app-grid">
+          <article class="app">
+            <div class="app-icon" aria-hidden="true">🚄</div>
+            <h3>코레일톡</h3>
+            <p>KTX와 일반 열차 승차권 예매</p>
+          </article>
+          <article class="app">
+            <div class="app-icon" aria-hidden="true">🚌</div>
+            <h3>티머니GO</h3>
+            <p>고속버스 승차권 예매와 조회</p>
+          </article>
+          <article class="app">
+            <div class="app-icon" aria-hidden="true">🗺️</div>
+            <h3>카카오맵</h3>
+            <p>대중교통 길찾기, 버스 도착 정보</p>
+          </article>
+          <article class="app">
+            <div class="app-icon" aria-hidden="true">📍</div>
+            <h3>네이버 지도</h3>
+            <p>맛집 검색, 예약, 길찾기</p>
+          </article>
+          <article class="app">
+            <div class="app-icon" aria-hidden="true">🚕</div>
+            <h3>카카오T</h3>
+            <p>택시 호출, 렌터카</p>
+          </article>
+          <article class="app">
+            <div class="app-icon" aria-hidden="true">🧭</div>
+            <h3>대한민국 구석구석</h3>
+            <p>한국관광공사의 여행지·축제 정보</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1330 안내 + FAQ -->
+    <!-- 위급 상황 대처 -->
+    <section class="section section-alt" id="emergency">
+      <div class="inner">
+        <div class="section-head">
+          <span class="eyebrow">EMERGENCY</span>
+          <h2>여행 중 위급 상황이 생기면</h2>
+          <p>당황하면 아는 것도 생각나지 않아요. 떠나기 전에 한 번만 읽어 두세요.</p>
+        </div>
+
+        <div class="sos-dial">
+          <a class="sos-call red" href="tel:112"><b>112</b><span>경찰</span><small>범죄, 도난, 교통사고</small></a>
+          <a class="sos-call orange" href="tel:119"><b>119</b><span>소방</span><small>화재, 구조, 구급, 바다 사고</small></a>
+          <a class="sos-call blue" href="tel:1330"><b>1330</b><span>관광통역안내</span><small>여행 정보, 외국어 통역</small></a>
+          <a class="sos-call gray" href="tel:110"><b>110</b><span>정부 민원 상담</span><small>급하지 않은 문의</small></a>
+        </div>
+
+        <div class="sos-where">
+          <div>
+            <h3>신고할 때 가장 중요한 건 내 위치</h3>
+            <p>산에서는 등산로의 국가지점번호판이나 산악위치표지판 번호를, 고속도로에서는 갓길의 이정표 숫자를, 길에서는 전봇대 번호나 큰 건물 이름을 알려 주세요.</p>
+          </div>
+          <div class="sos-gps">
+            <button type="button" class="btn btn-primary" id="sos-locate">지금 내 위치 좌표 보기</button>
+            <p class="sos-gps-out" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="sos-grid">
+          <article class="sos-card">
+            <span class="sos-ico" aria-hidden="true">🧭</span>
+            <h3>길을 잃었거나 조난 (산행·야간)</h3>
+            <ol>
+              <li>무리하게 다른 길을 찾아 움직이지 말고, 바람을 피할 곳에서 겉옷을 껴입어 체온을 지켜요.</li>
+              <li>119에 신고하고 가까운 국가지점번호판, 산악위치표지판 번호를 불러 주세요.</li>
+              <li>휴대폰은 저전력 모드로 바꾸고 쓰지 않는 앱을 꺼서 배터리를 아껴요. 구조대 전화가 올 수 있으니 통화는 짧게.</li>
+              <li>어두워지면 휴대폰 불빛이나 호루라기로 위치를 알려요.</li>
+            </ol>
+          </article>
+          <article class="sos-card">
+            <span class="sos-ico" aria-hidden="true">🚑</span>
+            <h3>다치거나 쓰러진 사람이 있을 때</h3>
+            <ol>
+              <li>119에 전화해 환자가 있다는 것과 위치를 먼저 말해요.</li>
+              <li>불러도 반응이 없고 숨을 제대로 쉬지 않으면, 119 상황요원의 안내에 따라 가슴압박을 시작해요.</li>
+              <li>넘어지거나 떨어진 사람은 목과 허리를 다쳤을 수 있으니 억지로 옮기지 마세요.</li>
+            </ol>
+          </article>
+          <article class="sos-card">
+            <span class="sos-ico" aria-hidden="true">🌊</span>
+            <h3>물놀이 중 사고</h3>
+            <ol>
+              <li>물에 빠진 사람을 보면 직접 뛰어들지 말고 119에 신고해요. 바다에서 난 사고도 119로 신고하면 돼요.</li>
+              <li>튜브, 아이스박스, 페트병처럼 물에 뜨는 물건을 던져 붙잡게 해요.</li>
+              <li>해변에서 바다 쪽으로 빠르게 밀려 나가면 물살을 거슬러 헤엄치지 말고, 해변과 나란히 헤엄쳐 빠져나와요.</li>
+            </ol>
+          </article>
+          <article class="sos-card">
+            <span class="sos-ico" aria-hidden="true">🔥</span>
+            <h3>숙소에서 불이 났을 때</h3>
+            <ol>
+              <li>불이야 하고 크게 외쳐 주변에 알리고 119에 신고해요.</li>
+              <li>젖은 수건으로 코와 입을 막고 몸을 낮춰 계단으로 대피해요. 엘리베이터는 타지 않아요.</li>
+              <li>방문 손잡이가 뜨거우면 열지 말고, 문틈을 막은 뒤 창문으로 구조를 요청해요.</li>
+            </ol>
+          </article>
+          <article class="sos-card">
+            <span class="sos-ico" aria-hidden="true">🫨</span>
+            <h3>지진이 났을 때</h3>
+            <ol>
+              <li>흔들리는 동안에는 탁자 아래로 들어가 머리를 보호해요.</li>
+              <li>흔들림이 멈추면 계단으로 나가 건물과 떨어진 넓은 곳으로 가요.</li>
+              <li>바닷가라면 지진해일에 대비해 바로 높은 곳으로 이동해요.</li>
+            </ol>
+          </article>
+          <article class="sos-card">
+            <span class="sos-ico" aria-hidden="true">🌀</span>
+            <h3>태풍·호우·폭설 소식이 있을 때</h3>
+            <ol>
+              <li>휴대폰 재난문자를 꼭 확인하고 일정을 미루거나 바꿔요.</li>
+              <li>계곡, 하천, 해안가, 산에는 가지 않아요. 물이 순식간에 불어날 수 있어요.</li>
+              <li>숙소 밖으로 나가야 하면 지하차도와 하천 산책로는 피해요.</li>
+            </ol>
+          </article>
+          <article class="sos-card">
+            <span class="sos-ico" aria-hidden="true">🥵</span>
+            <h3>폭염·한파</h3>
+            <ol>
+              <li>더운 날 한낮(12~17시)에는 실내 일정을 넣고 물을 자주 마셔요.</li>
+              <li>어지럽거나 머리가 아프면 그늘에서 쉬며 몸을 식히고, 의식이 흐려지면 바로 119에 신고해요.</li>
+              <li>추운 날에는 모자와 장갑으로 머리와 손을 덮고, 젖은 옷은 바로 갈아입어요.</li>
+            </ol>
+          </article>
+          <article class="sos-card">
+            <span class="sos-ico" aria-hidden="true">👛</span>
+            <h3>지갑·휴대폰을 잃어버렸을 때</h3>
+            <ol>
+              <li>카드는 바로 카드사 앱이나 전화로 분실 신고를 해요.</li>
+              <li>경찰청 유실물 통합포털 LOST112에서 습득물이 들어왔는지 찾아봐요.</li>
+              <li>도난을 당했다면 112에 신고해요. 외국인 친구와 함께라면 1330에서 통역을 도와줘요.</li>
+            </ol>
+          </article>
+          <article class="sos-card">
+            <span class="sos-ico" aria-hidden="true">🚗</span>
+            <h3>교통사고가 났을 때</h3>
+            <ol>
+              <li>비상등을 켜고, 고속도로라면 가드레일 밖 안전한 곳으로 먼저 피해요.</li>
+              <li>다친 사람이 있으면 119, 사고 처리는 112에 신고해요.</li>
+              <li>뒤 차가 볼 수 있게 안전삼각대를 세우고, 고속도로 갓길의 이정표 숫자로 위치를 알려요.</li>
+            </ol>
+          </article>
+        </div>
+        <p class="sos-note">※ 112와 119는 헷갈려도 괜찮아요. 서로 신고 내용을 넘겨받아요. 말하기 어려운 상황이면 119 문자 신고나 긴급신고 바로앱을 쓸 수 있어요. 해외에서는 그 나라 번호를 미리 확인하세요 (미국 911, 영국 999, 유럽연합 112).</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="inner">
+        <div class="callout" id="help-1330">
+          <strong>1330</strong>
+          <div>
+            <h3>여행 중 도움이 필요할 때는 1330</h3>
+            <p>한국관광공사 관광통역안내전화입니다. 여행 정보 안내와 관광 불편 접수를 도와줍니다.</p>
+          </div>
+        </div>
+
+        <div class="section-head mt-xl">
+          <span class="eyebrow">FAQ</span>
+          <h2>자주 묻는 질문</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>교통카드는 어디서 사고 충전하나요?</summary>
+            <p>편의점과 지하철역에서 사고 충전할 수 있습니다. 티머니 같은 교통카드는 대부분 지역에서 함께 쓸 수 있고, 후불 교통 기능이 있는 체크·신용카드도 사용할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>기차표는 언제부터 예매할 수 있나요?</summary>
+            <p>보통 출발 한 달 전부터 예매할 수 있습니다. 주말, 연휴, 명절에는 금방 매진되니 일정이 정해지면 바로 예매하는 것이 좋습니다.</p>
+          </details>
+          <details>
+            <summary>궁궐은 쉬는 날이 있나요?</summary>
+            <p>있습니다. 경복궁과 종묘는 화요일, 창덕궁·창경궁·덕수궁은 월요일에 쉽니다. 방문 전 국가유산청 궁능유적본부 홈페이지에서 확인하세요.</p>
+          </details>
+          <details>
+            <summary>한복을 입으면 정말 무료인가요?</summary>
+            <p>네. 4대 궁과 종묘, 조선왕릉은 한복을 입으면 무료로 관람할 수 있습니다. 궁궐 근처에 한복 대여점이 많습니다.</p>
+          </details>
+          <details>
+            <summary>비 오는 날에는 어디가 좋을까요?</summary>
+            <p>박물관과 미술관을 추천합니다. 서울 용산의 국립중앙박물관은 상설전시를 무료로 관람할 수 있고, 경주·공주·부여 등 지역 국립박물관도 볼거리가 많습니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div class="footer-top">
+        <a href="index.html" class="logo">요기조기</a>
+        <nav class="footer-nav" aria-label="하단 메뉴">
+          <a href="regions.html">여행지</a>
+          <a href="food.html">음식</a>
+          <a href="festival.html">계절·축제</a>
+          <a href="tips.html">여행 팁</a>
+          <a href="planner.html">내 플래너</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>사진 한국관광공사 포토코리아 · 정보 참고 대한민국 구석구석 · 지도 MapSVG (CC BY 4.0)</p>
+        <p>&copy; 2026 요기조기</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" aria-label="맨 위로">↑</a>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tips.js"></script>
+</body>
+</html>

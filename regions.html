@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 보안 : 콘텐츠 보안 정책(CSP). 우리 사이트 파일과 날씨 API만 허용, 인라인 스크립트·스타일 금지 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://archive-api.open-meteo.com https://air-quality-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types default yogi-inert">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="서울·경기, 강원, 충청, 전라, 경상, 제주 6개 권역의 대표 여행지 소개">
+  <meta name="theme-color" content="#214E34">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="요기조기 | 이번엔 요기, 다음엔 조기">
+  <meta property="og:description" content="지역별 여행지, 지역 음식, 계절 축제, 여행 팁과 나만의 여행 플래너까지 한 곳에서.">
+  <meta property="og:image" content="images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="js/theme.js"></script>
+  <title>여행지 | 요기조기</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pro.css">
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/yogi.css">
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="logo" aria-label="요기조기 홈">요기조기</a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="hamburger" aria-label="메뉴 열기"><span></span></label>
+
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul>
+          <li class="only-m"><a href="index.html">홈</a></li>
+          <li class="has-sub">
+            <a href="regions.html" class="active">여행지</a>
+            <ul class="sub">
+              <li><a href="regions.html#seoul">서울·경기</a></li>
+              <li><a href="regions.html#gangwon">강원</a></li>
+              <li><a href="regions.html#chungcheong">충청</a></li>
+              <li><a href="regions.html#jeolla">전라</a></li>
+              <li><a href="regions.html#gyeongsang">경상</a></li>
+              <li><a href="regions.html#jeju">제주</a></li>
+            </ul>
+          </li>
+          <li><a href="food.html">음식</a></li>
+          <li><a href="festival.html">계절·축제</a></li>
+          <li><a href="tips.html">여행 팁</a></li>
+          <li class="only-m"><a href="planner.html">내 플래너</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero photo hero-regions">
+      <div class="inner">
+        <h1 class="fade-up">여행지</h1>
+        <p class="fade-up delay-1">요기부터 조기까지, 6개 권역 15곳</p>
+      </div>
+    </section>
+
+    <!-- 권역 바로가기 (스크롤해도 상단에 고정) -->
+    <nav class="region-nav" aria-label="권역 바로가기">
+      <ul>
+        <li><a href="#seoul">서울·경기</a></li>
+        <li><a href="#gangwon">강원</a></li>
+        <li><a href="#chungcheong">충청</a></li>
+        <li><a href="#jeolla">전라</a></li>
+        <li><a href="#gyeongsang">경상</a></li>
+        <li><a href="#jeju">제주</a></li>
+      </ul>
+    </nav>
+
+    <div class="inner">
+      <!-- 서울·경기 -->
+      <section id="seoul" class="region">
+        <div class="region-title">
+          <h2>서울·경기 <small>Seoul · Gyeonggi</small></h2>
+          <p>600년 수도의 고궁과 현대 도시가 함께 있는 곳</p>
+        </div>
+        <div class="card-grid">
+          <article class="card" id="place-gyeongbokgung" data-fav="place:gyeongbokgung">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/seoul-gyeongbokgung.jpg" alt="경복궁 근정전 전경">
+              <span class="tag tag-red">역사</span>
+            </figure>
+            <div class="card-body">
+              <h3>경복궁</h3>
+              <p>1395년에 세워진 조선의 정궁입니다. 광화문 앞에서 열리는 수문장 교대 의식이 볼거리입니다.</p>
+              <ul class="card-meta">
+                <li>서울 종로구</li>
+                <li>한복 착용 시 무료</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card" id="place-bukchon" data-fav="place:bukchon">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/seoul-bukchon.jpg" alt="북촌한옥마을 골목길">
+              <span class="tag tag-red">한옥</span>
+            </figure>
+            <div class="card-body">
+              <h3>북촌한옥마을</h3>
+              <p>경복궁과 창덕궁 사이에 자리한 한옥 주거지입니다. 실제 주민이 사는 곳이라 조용히 둘러봐야 합니다.</p>
+              <ul class="card-meta">
+                <li>서울 종로구</li>
+                <li>관광 허용 시간 확인</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card" id="place-hwaseong" data-fav="place:hwaseong">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/gyeonggi-suwon-hwaseong.jpg" alt="수원 화성 팔달문 야경">
+              <span class="tag tag-red">세계유산</span>
+            </figure>
+            <div class="card-body">
+              <h3>수원 화성</h3>
+              <p>정조가 쌓은 성곽으로 1997년 유네스코 세계유산에 등재되었습니다. 성곽을 따라 한 바퀴 걷는 코스가 인기입니다.</p>
+              <ul class="card-meta">
+                <li>경기 수원시</li>
+                <li>성곽길 약 5.7km</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <p class="tip-box"><strong>TIP</strong> 경복궁과 북촌은 걸어서 15분 거리라 하루 코스로 묶기 좋습니다. 궁궐은 대부분 화요일 또는 월요일에 쉬니 미리 확인하세요.</p>
+      </section>
+
+      <!-- 강원 -->
+      <section id="gangwon" class="region">
+        <div class="region-title">
+          <h2>강원 <small>Gangwon</small></h2>
+          <p>산과 동해 바다를 한 번에</p>
+        </div>
+        <div class="card-grid">
+          <article class="card" id="place-seoraksan" data-fav="place:seoraksan">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/gangwon-seoraksan.jpg" alt="구름 위로 솟은 설악산 울산바위">
+              <span class="tag tag-jade">자연</span>
+            </figure>
+            <div class="card-body">
+              <h3>설악산</h3>
+              <p>가을 단풍 명소로 손꼽히는 국립공원입니다. 등산이 부담스럽다면 설악케이블카로 권금성에 오를 수 있습니다.</p>
+              <ul class="card-meta">
+                <li>강원 속초시 일대</li>
+                <li>단풍 10월</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card" id="place-gangneung" data-fav="place:gangneung">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/gangwon-gangneung.jpg" alt="강릉 경포해변과 경포호 전경">
+              <span class="tag tag-jade">바다</span>
+            </figure>
+            <div class="card-body">
+              <h3>강릉 경포·안목해변</h3>
+              <p>경포호와 경포해변, 바다를 보며 커피를 마실 수 있는 안목해변 커피거리가 유명합니다.</p>
+              <ul class="card-meta">
+                <li>강원 강릉시</li>
+                <li>KTX 강릉선</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 충청 -->
+      <section id="chungcheong" class="region">
+        <div class="region-title">
+          <h2>충청 <small>Chungcheong</small></h2>
+          <p>백제의 역사와 내륙의 절경</p>
+        </div>
+        <div class="card-grid">
+          <article class="card" id="place-danyang" data-fav="place:danyang">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/chungcheong-danyang.jpg" alt="단양 도담삼봉 야경">
+              <span class="tag tag-gold">자연</span>
+            </figure>
+            <div class="card-body">
+              <h3>단양 도담삼봉</h3>
+              <p>남한강 위에 솟은 세 봉우리로 단양팔경의 첫째로 꼽힙니다. 만천하스카이워크, 패러글라이딩도 함께 즐길 수 있습니다.</p>
+              <ul class="card-meta">
+                <li>충북 단양군</li>
+                <li>액티비티 다수</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card" id="place-gongju" data-fav="place:gongju">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/chungcheong-gongju.jpg" alt="공주 공산성 연지와 금강 풍경">
+              <span class="tag tag-gold">세계유산</span>
+            </figure>
+            <div class="card-body">
+              <h3>공주 공산성</h3>
+              <p>백제 웅진 시기의 왕성으로, 무령왕릉과 함께 백제역사유적지구로 2015년 세계유산에 올랐습니다.</p>
+              <ul class="card-meta">
+                <li>충남 공주시</li>
+                <li>백제 역사</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 전라 -->
+      <section id="jeolla" class="region">
+        <div class="region-title">
+          <h2>전라 <small>Jeolla</small></h2>
+          <p>맛과 멋, 그리고 넓은 갯벌</p>
+        </div>
+        <div class="card-grid">
+          <article class="card" id="place-jeonju" data-fav="place:jeonju">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/jeolla-jeonju-hanok.jpg" alt="전주 한옥마을 기와지붕">
+              <span class="tag tag-red">한옥</span>
+            </figure>
+            <div class="card-body">
+              <h3>전주 한옥마을</h3>
+              <p>700여 채의 한옥이 모여 있는 도심 속 마을입니다. 태조 이성계의 어진을 모신 경기전과 전동성당이 가깝습니다.</p>
+              <ul class="card-meta">
+                <li>전북 전주시</li>
+                <li>한복 체험</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card" id="place-suncheon" data-fav="place:suncheon">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/jeolla-suncheon-bay.jpg" alt="순천만 갈대밭과 S자 물길">
+              <span class="tag tag-jade">생태</span>
+            </figure>
+            <div class="card-body">
+              <h3>순천만 습지</h3>
+              <p>끝없는 갈대밭과 S자 물길로 유명한 연안 습지입니다. 순천만국가정원과 함께 둘러보면 좋습니다.</p>
+              <ul class="card-meta">
+                <li>전남 순천시</li>
+                <li>갈대 10~11월</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card" id="place-yeosu" data-fav="place:yeosu">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/jeolla-yeosu-dolsan.jpg" alt="조명이 켜진 여수 돌산대교 야경">
+              <span class="tag tag-sky">야경</span>
+            </figure>
+            <div class="card-body">
+              <h3>여수 돌산대교</h3>
+              <p>여수 시내와 돌산도를 잇는 다리입니다. 밤이 되면 화려한 조명이 바다에 비쳐 여수 밤바다를 대표하는 풍경이 됩니다.</p>
+              <ul class="card-meta">
+                <li>전남 여수시</li>
+                <li>야경 명소</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 경상 -->
+      <section id="gyeongsang" class="region">
+        <div class="region-title">
+          <h2>경상 <small>Gyeongsang</small></h2>
+          <p>천년 고도 경주와 항구 도시 부산</p>
+        </div>
+        <div class="card-grid">
+          <article class="card" id="place-haeundae" data-fav="place:haeundae">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/gyeongsang-busan-haeundae.jpg" alt="부산 해운대 해변과 고층 빌딩">
+              <span class="tag tag-sky">바다</span>
+            </figure>
+            <div class="card-body">
+              <h3>부산 해운대</h3>
+              <p>대한민국을 대표하는 해수욕장입니다. 해변열차와 스카이캡슐이 다니는 해운대 블루라인파크도 가깝습니다.</p>
+              <ul class="card-meta">
+                <li>부산 해운대구</li>
+                <li>지하철 2호선</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card" id="place-gamcheon" data-fav="place:gamcheon">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/gyeongsang-busan-gamcheon.jpg" alt="부산 감천문화마을의 알록달록한 집들">
+              <span class="tag tag-sky">마을</span>
+            </figure>
+            <div class="card-body">
+              <h3>부산 감천문화마을</h3>
+              <p>산비탈을 따라 계단식으로 늘어선 알록달록한 집들이 인상적인 마을입니다. 골목마다 벽화와 작품이 숨어 있습니다.</p>
+              <ul class="card-meta">
+                <li>부산 사하구</li>
+                <li>골목 산책</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card" id="place-bulguksa" data-fav="place:bulguksa">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/gyeongsang-gyeongju-bulguksa.jpg" alt="경주 불국사 청운교와 백운교">
+              <span class="tag tag-red">세계유산</span>
+            </figure>
+            <div class="card-body">
+              <h3>경주 불국사</h3>
+              <p>신라 불교 예술의 정수로, 석굴암과 함께 1995년 우리나라 최초의 세계유산이 되었습니다.</p>
+              <ul class="card-meta">
+                <li>경북 경주시</li>
+                <li>대릉원·첨성대 연계</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <p class="tip-box"><strong>TIP</strong> 경주 시내의 대릉원, 첨성대, 동궁과 월지는 서로 가까워 자전거로 돌아보기 좋습니다. 동궁과 월지는 해가 진 뒤 야경이 특히 아름답습니다.</p>
+      </section>
+
+      <!-- 제주 -->
+      <section id="jeju" class="region">
+        <div class="region-title">
+          <h2>제주 <small>Jeju</small></h2>
+          <p>화산이 만든 섬, 세계자연유산</p>
+        </div>
+        <div class="card-grid">
+          <article class="card" id="place-seongsan" data-fav="place:seongsan">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/jeju-seongsan.jpg" alt="제주 성산일출봉 전경">
+              <span class="tag tag-jade">세계자연유산</span>
+            </figure>
+            <div class="card-body">
+              <h3>성산일출봉</h3>
+              <p>바다에서 솟아오른 화산체로, 정상의 거대한 분화구와 일출이 장관입니다. 2007년 세계자연유산에 등재되었습니다.</p>
+              <ul class="card-meta">
+                <li>제주 서귀포시</li>
+                <li>일출 명소</li>
+              </ul>
+            </div>
+          </article>
+          <article class="card" id="place-hallasan" data-fav="place:hallasan">
+            <figure>
+              <img loading="lazy" decoding="async" src="images/jeju-hallasan.jpg" alt="눈 덮인 한라산 백록담">
+              <span class="tag tag-jade">자연</span>
+            </figure>
+            <div class="card-body">
+              <h3>한라산</h3>
+              <p>높이 1,947m로 남한에서 가장 높은 산입니다. 정상 백록담까지 가는 성판악·관음사 코스는 사전 예약이 필요합니다.</p>
+              <ul class="card-meta">
+                <li>제주 전역</li>
+                <li>탐방 예약제</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <p class="tip-box"><strong>TIP</strong> 제주는 대중교통 간격이 넓어 렌터카 이용이 많습니다. 버스를 탄다면 동쪽과 서쪽을 하루씩 나눠 일정을 짜는 것이 편합니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div class="footer-top">
+        <a href="index.html" class="logo">요기조기</a>
+        <nav class="footer-nav" aria-label="하단 메뉴">
+          <a href="regions.html">여행지</a>
+          <a href="food.html">음식</a>
+          <a href="festival.html">계절·축제</a>
+          <a href="tips.html">여행 팁</a>
+          <a href="planner.html">내 플래너</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>사진 한국관광공사 포토코리아 · 정보 참고 대한민국 구석구석 · 지도 MapSVG (CC BY 4.0)</p>
+        <p>&copy; 2026 요기조기</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" aria-label="맨 위로">↑</a>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/regions.js"></script>
+</body>
+</html>
