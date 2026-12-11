@@ -71,7 +71,15 @@ async def main():
             framed=await fr[0].evaluate("document.documentElement.classList.contains('framed') && getComputedStyle(document.body).display==='none'") if fr else False
             framed="iframe 안 화면 숨김" if framed else ""
         check("iframe 감싸기 방어 (클릭재킹)", bool(framed), framed)
-        # 7) 외부 링크 noreferrer
+        # 7) 지도 페이지 주소(#)에 이상한 값
+        bad=0
+        for h in ["#<img src=x onerror=window.__pwn=1>", "#gangwon/<svg onload=window.__pwn=1>", "#__proto__", "#constructor/x", "#" + "a"*5000]:
+            perr=[]; pg.on("pageerror", lambda e: perr.append(str(e)))
+            await pg.goto(BASE+"/map.html"+h); await pg.wait_for_timeout(700)
+            v=await pg.evaluate("[window.__pwn||0, document.querySelectorAll('img[src=\"x\"]').length]")
+            if v[0] or v[1] or perr: bad+=1
+        check("지도 주소(#)에 스크립트·__proto__를 넣어도 안전", bad==0, str(bad))
+        # 8) 외부 링크 noreferrer
         await pg.goto(BASE+"/festival.html"); await pg.wait_for_timeout(500)
         nr=await pg.evaluate("[...document.querySelectorAll('a[target=_blank]')].every(a=>/noreferrer/.test(a.rel))")
         check("새 창 링크 noopener noreferrer", nr)

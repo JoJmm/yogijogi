@@ -1,0 +1,434 @@
+/* =========================================================
+   요기조기 - 지도 여행 (map.html)
+   밤하늘 같은 어두운 바탕 위에 떠 있는 대한민국 지도
+   전국 → 권역 → 여행지 사진으로 카메라가 내려가는 느낌
+   ========================================================= */
+body.mapx-page { overflow: hidden; background: #07100B; }
+body.mapx-page .site-footer,
+body.mapx-page .to-top,
+body.mapx-page .progress-bar { display: none; }
+body.mapx-page .site-header { color: #fff; }
+
+.mapx { position: relative; height: 100vh; height: 100dvh; overflow: hidden; color: #EEF1EC; }
+.mx-stage { position: absolute; inset: 0; overflow: hidden; }
+
+/* ---------- 바탕 : 밤바다 ---------- */
+.mx-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 46%, rgba(40, 86, 61, 0.55) 0%, rgba(14, 31, 23, 0) 70%),
+    radial-gradient(ellipse at 50% 120%, #10261B 0%, #07100B 60%);
+}
+.mx-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, #000 20%, transparent 80%);
+  opacity: 0.6;
+}
+
+/* ---------- 지도 판 : 살짝 눕혀서 입체감 ---------- */
+.mx-tilt {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;   /* 기울기 값은 mapx.js가 단계마다 정함 */
+  transition: transform 1.2s cubic-bezier(.65, 0, .35, 1), opacity 0.8s ease;
+  opacity: 0;
+}
+.mapx.ready .mx-tilt { opacity: 1; }
+/* 바닥 그림자 */
+.mx-tilt::before {
+  content: "";
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 22%;
+  bottom: 2%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(18px);
+  transform: translateY(26px);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.8s;
+}
+.mx-stage:not([data-stage="nation"]) .mx-tilt::before { opacity: 0; }
+.mx-map { position: relative; z-index: 1; display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* 바다 이름 */
+.mx-sea text { fill: rgba(255, 255, 255, 0.16); font-family: var(--font-title); font-size: 15px; letter-spacing: 0.5em; text-anchor: middle; transition: opacity 0.6s; }
+.mx-stage:not([data-stage="nation"]) .mx-sea text { opacity: 0; }
+
+/* 지도 두께 */
+.mx-depth path { stroke-width: 1.4px; stroke-linejoin: round; }
+.mx-depth .d1 { transform: translateY(calc(var(--dz, 1) * 2px)); fill: #8F876F; stroke: #8F876F; }
+.mx-depth .d2 { transform: translateY(calc(var(--dz, 1) * 4px)); fill: #6D6753; stroke: #6D6753; }
+.mx-depth .d3 { transform: translateY(calc(var(--dz, 1) * 6px)); fill: #4C4A3A; stroke: #4C4A3A; }
+.mx-depth .d4 { transform: translateY(calc(var(--dz, 1) * 8px)); fill: #1E2A22; stroke: #1E2A22; }
+
+/* 육지 */
+.mx-r { cursor: pointer; outline: none; transition: transform 0.5s cubic-bezier(.16, 1, .3, 1), opacity 0.6s; }
+.mx-r path {
+  fill: #DCD4C2;
+  stroke: #B4AA94;
+  stroke-width: 0.7px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  transition: fill 0.45s ease;
+}
+.mx-r.hover path,
+.mx-r:focus-visible path { fill: #EFD0CA; }
+.mx-r.hover,
+.mx-r:focus-visible { transform: translateY(-3px); }
+.mx-r:focus-visible path { stroke: #fff; stroke-width: 1.6px; }
+.mx-r.on path { fill: #EDE6D6; }
+.mx-r.on { transform: translateY(-4px); }
+.mx-r.dim path { fill: #33463B; stroke: #2A3B31; }
+.mx-r.dim.hover path { fill: #4C6354; }
+.mx-r.dim.hover { transform: translateY(-2px); }
+
+/* 여행지 불빛 (전국 화면에서 반짝) */
+.mx-light { fill: #FFE2B0; pointer-events: none; animation: mxTwinkle 3.6s ease-in-out infinite; transition: opacity 0.5s; }
+.mx-light .halo { fill: rgba(255, 214, 150, 0.28); }
+.mx-light:nth-child(3n) { animation-delay: -1.2s; }
+.mx-light:nth-child(3n + 1) { animation-delay: -2.3s; animation-duration: 4.4s; }
+.mx-stage:not([data-stage="nation"]) .mx-light { opacity: 0; animation: none; }
+@keyframes mxTwinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+.mx-anchors circle { fill: transparent; pointer-events: none; }
+
+/* ---------- 권역 카드 (마우스를 올리면) ---------- */
+.mx-card {
+  position: absolute;
+  z-index: 5;
+  width: 270px;
+  padding: 16px 18px 14px;
+  border: 1px solid rgba(239, 208, 202, 0.35);
+  border-radius: 16px;
+  background: rgba(7, 17, 12, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(.16, 1, .3, 1);
+}
+.mx-card.show { opacity: 1; transform: none; }
+/* 권역 위의 빛나는 점 */
+.mx-card::before {
+  content: "";
+  position: absolute;
+  left: var(--dx, 0);
+  top: var(--dy, 0);
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #EFD0CA;
+  box-shadow: 0 0 0 6px rgba(239, 208, 202, 0.25), 0 0 24px rgba(255, 220, 180, 0.8);
+  pointer-events: none;
+}
+.mx-ck { color: #EFD0CA; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; }
+.mx-cm { display: flex; align-items: center; gap: 14px; margin: 8px 0 12px; }
+.mx-cm > b { min-width: 46px; padding-right: 14px; border-right: 1px solid rgba(255, 255, 255, 0.18); color: #fff; font-family: var(--font-title); font-size: 40px; font-weight: 500; line-height: 1; }
+.mx-cm strong { display: block; color: #fff; font-family: var(--font-title); font-size: 22px; font-weight: 500; line-height: 1.2; }
+.mx-cm small { display: block; margin-top: 3px; color: rgba(255, 255, 255, 0.62); font-size: 12px; }
+.mx-cgo {
+  width: 100%;
+  padding: 8px 0;
+  border: 1px solid rgba(239, 208, 202, 0.55);
+  border-radius: 999px;
+  background: transparent;
+  color: #EFD0CA;
+  font: 600 12.5px var(--font-title);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.mx-cgo:hover, .mx-cgo:focus-visible { background: #EFD0CA; color: #173B29; }
+
+/* 안내 문구 */
+.mx-hint {
+  position: absolute;
+  left: 28px;
+  bottom: 26px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  transition: opacity 0.4s;
+}
+.mx-hint i { width: 8px; height: 8px; border-radius: 999px; background: #EFD0CA; box-shadow: 0 0 0 0 rgba(239, 208, 202, 0.6); animation: mxPulse 2s infinite; }
+.mx-hint[hidden] { display: flex; opacity: 0; pointer-events: none; }
+@keyframes mxPulse { 0% { box-shadow: 0 0 0 0 rgba(239, 208, 202, 0.55); } 100% { box-shadow: 0 0 0 12px rgba(239, 208, 202, 0); } }
+
+/* ---------- 여행지 핀 ---------- */
+.mx-pins { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.mx-pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  transform: translate(-9px, -50%) scale(0.85);
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(.16, 1, .3, 1), visibility 0s 0.4s;
+}
+.mx-pin.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-9px, -50%); transition-delay: 0.7s, 0.7s, 0s; }
+.mx-pin i {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid #fff;
+  border-radius: 999px;
+  background: #EFD0CA;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+.mx-pin i::after { content: ""; position: absolute; inset: -3px; border-radius: 999px; animation: mxPulse 2.2s infinite; }
+.mx-pin span {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(7, 17, 12, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.mx-pin.to-left { flex-direction: row-reverse; transform: translate(calc(-100% + 9px), -50%) scale(0.85); }
+.mx-pin.to-left.show { transform: translate(calc(-100% + 9px), -50%); }
+.mx-pin:hover span, .mx-pin.hl span, .mx-pin:focus-visible span { background: #EFD0CA; color: #173B29; }
+.mx-pin:focus-visible { outline: none; }
+.mx-pin:focus-visible i { outline: 3px solid #fff; outline-offset: 3px; }
+.mx-stage[data-stage="place"] .mx-pin.show { opacity: 0; transition-delay: 0s; }
+
+/* ---------- 권역 안내 창 ---------- */
+.mx-panel {
+  position: absolute;
+  top: calc(var(--header-h, 76px) + 10px);
+  right: 24px;
+  bottom: 24px;
+  z-index: 6;
+  width: min(400px, 36vw);
+  padding: 26px 26px 22px;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background: rgba(7, 17, 12, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity 0.5s ease 0.25s, transform 0.7s cubic-bezier(.16, 1, .3, 1) 0.25s;
+  scrollbar-width: thin;
+}
+.mx-panel.open { opacity: 1; transform: none; }
+.mx-k { color: #EFD0CA; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; }
+.mx-h { margin-top: 6px; color: #fff; font-family: var(--font-title); font-size: 44px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+.mx-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 18px 0 14px; border-top: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.mx-stats div { padding: 12px 0 10px; text-align: left; }
+.mx-stats div + div { padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, 0.14); }
+.mx-stats dd { margin: 0; color: #fff; font-family: var(--font-title); font-size: 28px; font-weight: 500; line-height: 1.1; }
+.mx-stats dt { margin-top: 2px; color: rgba(255, 255, 255, 0.58); font-size: 12px; }
+.mx-stats div { display: flex; flex-direction: column-reverse; }
+.mx-desc { color: rgba(255, 255, 255, 0.78); font-size: 14.5px; line-height: 1.6; }
+.mx-sub { margin: 20px 0 8px; color: rgba(255, 255, 255, 0.5); font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; }
+.mx-list { display: grid; gap: 4px; }
+.mx-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.mx-list button i { flex-shrink: 0; width: 9px; height: 9px; border-radius: 999px; background: #EFD0CA; transition: box-shadow 0.2s; }
+.mx-list button span { flex: 1; min-width: 0; }
+.mx-list b { display: block; font-size: 15px; font-weight: 600; }
+.mx-list small { display: block; color: rgba(255, 255, 255, 0.55); font-size: 12px; }
+.mx-list em { color: rgba(255, 255, 255, 0.4); font-style: normal; transition: transform 0.2s, color 0.2s; }
+.mx-list button:hover, .mx-list button.hl, .mx-list button:focus-visible { border-color: rgba(239, 208, 202, 0.4); background: rgba(239, 208, 202, 0.1); outline: none; }
+.mx-list button:hover i, .mx-list button.hl i { box-shadow: 0 0 0 5px rgba(239, 208, 202, 0.25); }
+.mx-list button:hover em, .mx-list button.hl em { color: #EFD0CA; transform: translateX(3px); }
+.mx-foods { display: flex; flex-wrap: wrap; gap: 6px; }
+.mx-food {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.mx-food img { width: 28px; height: 28px; border-radius: 999px; object-fit: cover; }
+.mx-food:hover, .mx-food:focus-visible { background: rgba(255, 255, 255, 0.1); }
+.mx-fests li { display: flex; flex-direction: column; padding: 6px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.12); font-size: 13.5px; }
+.mx-fests small { color: rgba(255, 255, 255, 0.55); font-size: 12px; }
+.mx-btns { display: flex; gap: 8px; margin-top: 22px; }
+.mx-btn {
+  flex: 1;
+  padding: 11px 10px;
+  border: 1px solid #EFD0CA;
+  border-radius: 999px;
+  background: #EFD0CA;
+  color: #173B29;
+  font: 600 13.5px var(--font-title);
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.mx-btn.line { border-color: rgba(255, 255, 255, 0.4); background: transparent; color: #fff; }
+.mx-btn:hover { background: #fff; color: #173B29; }
+.mx-btn.line:hover { border-color: #fff; background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+/* ---------- 여행지 사진 화면 ---------- */
+.mx-place {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #050B08;
+  clip-path: circle(0 at var(--ox, 50%) var(--oy, 50%));
+  transition: clip-path 1s cubic-bezier(.7, 0, .2, 1);
+}
+.mx-place.open { clip-path: circle(150% at var(--ox, 50%) var(--oy, 50%)); }
+.mx-photo { position: absolute; inset: 0; overflow: hidden; }
+.mx-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); transition: opacity 0.32s ease; }
+.mx-place.open.kb .mx-photo img { animation: mxKB 18s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes mxKB { from { transform: scale(1.14); } to { transform: scale(1.02) translate(-1%, -1%); } }
+.mx-place.swap .mx-photo img { opacity: 0; }
+.mx-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 11, 8, 0.5) 0%, rgba(5, 11, 8, 0) 20%),
+    linear-gradient(0deg, rgba(5, 11, 8, 0.9) 0%, rgba(5, 11, 8, 0.45) 26%, rgba(5, 11, 8, 0) 48%);
+  pointer-events: none;
+}
+.mx-place-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 0 40px 36px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(.16, 1, .3, 1);
+}
+.mx-place.open .mx-place-bar { opacity: 1; transform: none; transition-delay: 0.55s; }
+.mx-place.swap .mx-place-text { opacity: 0.2; }
+.mx-place-text { min-width: 0; transition: opacity 0.3s; }
+.mx-back {
+  margin-bottom: 16px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(5, 11, 8, 0.4);
+  color: #fff;
+  font: 600 13px var(--font-title);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.mx-back:hover, .mx-back:focus-visible { background: #fff; color: #173B29; }
+.mx-place-label { color: #EFD0CA; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; }
+.mx-place-name { margin-top: 6px; color: #fff; font-family: var(--font-title); font-size: clamp(38px, 5vw, 70px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4); }
+.mx-place-desc { max-width: 540px; margin-top: 12px; color: rgba(255, 255, 255, 0.86); font-size: 15px; line-height: 1.6; }
+.mx-place-tools { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; flex-shrink: 0; }
+.mx-tabs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 46vw; }
+.mx-tabs button {
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(5, 11, 8, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font: 600 13px var(--font-title);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.mx-tabs button:hover { border-color: #fff; }
+.mx-tabs button[aria-selected="true"] { border-color: #F3EEE4; background: #F3EEE4; color: #173B29; }
+.mx-acts { display: flex; align-items: center; gap: 8px; }
+.mx-acts .mx-fav { display: inline-flex; }
+.mx-acts .fav-btn { position: static; width: 42px; height: 42px; border-radius: 999px; }
+.mx-more {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #EFD0CA;
+  color: #173B29;
+  font: 600 13.5px var(--font-title);
+  cursor: pointer;
+}
+.mx-more:hover, .mx-more:focus-visible { background: #fff; }
+
+.mx-noscript { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; padding: 24px; text-align: center; }
+.mx-noscript a { color: #EFD0CA; text-decoration: underline; }
+
+/* ---------- 휴대폰 ---------- */
+@media (max-width: 760px) {
+  .mx-panel {
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    height: 47%;
+    padding: 20px 18px 16px;
+    border-radius: 22px;
+    transform: translateY(30px);
+  }
+  .mx-h { font-size: 34px; }
+  .mx-stats { margin: 12px 0 10px; }
+  .mx-stats dd { font-size: 24px; }
+  .mx-card { width: 240px; }
+  .mx-hint { left: 18px; bottom: 20px; font-size: 12px; }
+  .mx-pin span { padding: 5px 10px; font-size: 12px; }
+  .mx-place-bar { flex-direction: column; align-items: stretch; gap: 16px; padding: 0 18px 22px; }
+  .mx-place-desc { font-size: 14px; }
+  .mx-place-tools { align-items: stretch; }
+  .mx-tabs { flex-wrap: nowrap; justify-content: flex-start; max-width: none; overflow-x: auto; scrollbar-width: none; }
+  .mx-tabs::-webkit-scrollbar { display: none; }
+  .mx-acts { justify-content: flex-start; }
+}
+
+/* 움직임 줄이기 */
+@media (prefers-reduced-motion: reduce) {
+  .mx-light, .mx-hint i, .mx-pin i::after { animation: none; }
+  .mx-place.open.kb .mx-photo img { animation: none; transform: none; }
+}
+html[data-motion="reduce"] .mx-place.open.kb .mx-photo img { transform: none; }

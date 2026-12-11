@@ -11,7 +11,7 @@ HTML, CSS, 자바스크립트를 사용했고 날씨와 미세먼지는 무료 �
 
 ## 패치노트
 
-버전별로 바뀐 점은 [patch-notes](patch-notes/) 폴더에 있습니다. 최신 : [v2.1.3](patch-notes/v2.1.3.md)
+버전별로 바뀐 점은 [patch-notes](patch-notes/) 폴더에 있습니다. 최신 : [v2.2.0](patch-notes/v2.2.0.md)
 
 ## 실행 방법
 
@@ -25,6 +25,7 @@ HTML, CSS, 자바스크립트를 사용했고 날씨와 미세먼지는 무료 �
 | 통합 검색 | 모든 페이지 (Ctrl+K 또는 /) | 여행지·음식·축제·페이지를 한 번에 검색. 초성 검색(ㄱㅂㄱ → 경복궁) 지원, 방향키로 이동 |
 | 즐겨찾기 | 사진의 하트, 상단 하트 버튼 | 상단 하트를 누르면 즐겨찾기 목록 창이 열림(전체·여행지·음식 탭, 일정에 넣은 Day 표시, X로 지우기, 되돌리기). 브라우저에 저장되어 다시 들어와도 유지 |
 | 내 여행 플래너 | planner.html | 즐겨찾기를 Day별로 끌어다 놓기(휴대폰은 버튼), 순서 바꾸기, Day별 메모, 인쇄, 링크로 공유. 화면 양쪽 끝 휴지통으로 끌어다 놓으면 즐겨찾기에서 지우기 |
+| 지도 여행 | map.html (상단 메뉴 지도) | 밤바다 위 입체 지도에서 권역을 고르면 카메라가 날아가 확대되고, 핀을 누르면 여행지 사진이 화면 가득 열림. 주소로 바로 들어가기(map.html#gangwon/seoraksan), 키보드·뒤로 가기 지원 |
 | 동선 보기 | 플래너 | Day별 색깔 선으로 지도에 순서대로 잇고, 장소 사이 거리와 Day별 총 이동 거리 표시. 하루 300km 넘으면 나눠 가기 권유, 150km 넘는 구간과 제주 바다 건너는 구간은 경고 |
 | 이미지로 저장 | 플래너 | 일정을 1080×1920 인스타그램 스토리 이미지로 만들어 저장 (사진, 동선 지도, Day별 장소, 이동 거리). 휴대폰은 바로 공유 |
 | 지도로 찾기 | 홈 (창으로 열림) | 권역을 누르면 그 지역의 여행지·음식이 나오고, 누르면 사진이 화면 가득 커지며 자세한 설명이 열림 |
@@ -61,12 +62,12 @@ HTML, CSS, 자바스크립트를 사용했고 날씨와 미세먼지는 무료 �
 - Trusted Types : HTML을 넣는 모든 곳을 한 번 더 검사, eval 금지
 - 공유 링크와 저장소 값은 허용 목록 방식으로 검증해서 새로 만듦
 - 클릭재킹 방어, 외부 링크 noopener noreferrer, 리퍼러 차단
-- `tests/sec_test.py` 보안 테스트 15개 통과 (악성 공유 링크, 저장소 변조, XSS 입력, CSP 위반 등)
+- `tests/sec_test.py` 보안 테스트 16개 통과 (악성 공유 링크, 저장소 변조, XSS 입력, CSP 위반 등)
 
 ## 폴더 구조
 
 ```
-index.html  regions.html  food.html  festival.html  tips.html  planner.html
+index.html  regions.html  map.html  food.html  festival.html  tips.html  planner.html
 css/style.css   기본 디자인 (HTML·CSS 버전)
 css/pro.css     자바스크립트 기능용 디자인
 css/yogi.css    요기조기 디자인 (브랜드 색, 글꼴, 헤더, 사진 상단, 다크 모드)
@@ -75,6 +76,8 @@ js/app.js       모든 페이지 공통 기능 (검색, 즐겨찾기, 다크 모
 js/home.js      홈 (한 화면 슬라이드, 지도 창, 이번 달 추천, 퀴즈 창)
 js/regions.js  js/food.js  js/festival.js  js/tips.js  js/planner.js   페이지별 기능
 js/map-data.js  대한민국 시·도 지도 모양
+js/mapx.js      지도 여행 페이지 (전국 → 권역 → 여행지)
+css/map.css     지도 여행 페이지 디자인
 js/theme.js     가장 먼저 실행 (Trusted Types 보안 정책, 다크 모드·보기 설정 적용)
 js/story.js     일정을 스토리 이미지로 저장
 SECURITY.md  .well-known/security.txt   보안 설계와 취약점 제보 연락처

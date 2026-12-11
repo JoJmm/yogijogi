@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 보안 : 콘텐츠 보안 정책(CSP). 우리 사이트 파일과 날씨 API만 허용, 인라인 스크립트·스타일 금지 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://archive-api.open-meteo.com https://air-quality-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types default yogi-inert">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="대한민국 지도를 따라 권역으로, 권역에서 여행지로 찾아 들어가는 지도 여행">
+  <meta name="theme-color" content="#214E34">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="요기조기 | 이번엔 요기, 다음엔 조기">
+  <meta property="og:description" content="지역별 여행지, 지역 음식, 계절 축제, 여행 팁과 나만의 여행 플래너까지 한 곳에서.">
+  <meta property="og:image" content="images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="js/theme.js?v=2.2.0"></script>
+  <title>지도 | 요기조기</title>
+  <link rel="stylesheet" href="css/style.css?v=2.2.0">
+  <link rel="stylesheet" href="css/pro.css?v=2.2.0">
+  <link rel="stylesheet" href="css/font.css?v=2.2.0">
+  <link rel="stylesheet" href="css/yogi.css?v=2.2.0">
+  <link rel="stylesheet" href="css/map.css?v=2.2.0">
+</head>
+<body id="top" class="mapx-page">
+  <a href="#main" class="skip-link">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="logo" aria-label="요기조기 홈">요기조기</a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="hamburger" aria-label="메뉴 열기"><span></span></label>
+
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul>
+          <li class="only-m"><a href="index.html">홈</a></li>
+          <li class="has-sub">
+            <a href="regions.html">여행지</a>
+            <ul class="sub">
+              <li><a href="regions.html#seoul">서울·경기</a></li>
+              <li><a href="regions.html#gangwon">강원</a></li>
+              <li><a href="regions.html#chungcheong">충청</a></li>
+              <li><a href="regions.html#jeolla">전라</a></li>
+              <li><a href="regions.html#gyeongsang">경상</a></li>
+              <li><a href="regions.html#jeju">제주</a></li>
+            </ul>
+          </li>
+          <li><a href="map.html" class="active">지도</a></li>
+          <li><a href="food.html">음식</a></li>
+          <li><a href="festival.html">계절·축제</a></li>
+          <li><a href="tips.html">여행 팁</a></li>
+          <li class="only-m"><a href="planner.html">내 플래너</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="mapx" aria-labelledby="mx-title">
+    <h1 id="mx-title" class="sr-only">지도로 여행지 찾아가기</h1>
+
+    <!-- 1단계 전국 지도 → 2단계 권역 → 3단계 여행지 사진 -->
+    <div class="mx-stage" data-stage="nation">
+      <div class="mx-sky" aria-hidden="true"></div>
+      <div class="mx-tilt">
+        <svg class="mx-map" viewBox="0 0 524 631" role="group" aria-label="대한민국 권역 지도"></svg>
+      </div>
+
+      <!-- 권역 위에 마우스를 올리면 나오는 카드 -->
+      <div class="mx-card" hidden aria-hidden="true"></div>
+
+      <p class="mx-hint" aria-hidden="true"><i></i><span>권역을 골라 여행을 시작해 보세요</span></p>
+
+      <!-- 권역 안내 (오른쪽 창) -->
+      <aside class="mx-panel" hidden aria-labelledby="mx-panel-title"></aside>
+      <p class="sr-only" role="status" aria-live="polite" id="mx-status"></p>
+    </div>
+
+    <!-- 여행지 사진 화면 -->
+    <section class="mx-place" hidden aria-label="여행지 사진">
+      <div class="mx-photo"><img alt=""></div>
+      <div class="mx-place-bar">
+        <div class="mx-place-text">
+          <button type="button" class="mx-back"></button>
+          <p class="mx-place-label"></p>
+          <h2 class="mx-place-name"></h2>
+          <p class="mx-place-desc"></p>
+        </div>
+        <div class="mx-place-tools">
+          <div class="mx-tabs" role="tablist" aria-label="이 권역의 다른 여행지"></div>
+          <div class="mx-acts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 자바스크립트가 꺼져 있을 때 -->
+    <noscript>
+      <div class="mx-noscript">
+        <p>지도는 자바스크립트가 필요해요. 권역별 여행지는 아래에서 볼 수 있어요.</p>
+        <p><a href="regions.html#seoul">서울·경기</a> · <a href="regions.html#gangwon">강원</a> · <a href="regions.html#chungcheong">충청</a> · <a href="regions.html#jeolla">전라</a> · <a href="regions.html#gyeongsang">경상</a> · <a href="regions.html#jeju">제주</a></p>
+      </div>
+    </noscript>
+  </main>
+
+  <script src="js/data.js?v=2.2.0"></script>
+  <script src="js/app.js?v=2.2.0"></script>
+  <script src="js/map-data.js?v=2.2.0"></script>
+  <script src="js/mapx.js?v=2.2.0"></script>
+</body>
+</html>

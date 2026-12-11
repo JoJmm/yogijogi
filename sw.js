@@ -2,8 +2,8 @@
    한 번 열어 본 페이지와 사진은 저장해 두었다가 인터넷이 끊겨도 보여 줍니다.
    GitHub Pages는 파일을 브라우저에 10분 동안 캐시하라고 보내기 때문에,
    페이지·스타일·스크립트는 매번 서버에 바뀌었는지 물어보고(no-cache) 바뀐 것만 새로 받습니다. */
-var CACHE = "ktg-2.1.3";
-var CORE = ["./", "index.html", "regions.html", "food.html", "festival.html", "tips.html", "planner.html", "css/style.css", "css/pro.css", "css/yogi.css", "css/font.css", "js/theme.js", "js/data.js", "js/app.js", "js/home.js", "js/map-data.js", "js/regions.js", "js/food.js", "js/festival.js", "js/tips.js", "js/planner.js", "js/story.js", "manifest.webmanifest", "images/favicon.svg", "images/icon-192.png"];
+var CACHE = "ktg-2.2.0";
+var CORE = ["./", "index.html", "regions.html", "food.html", "festival.html", "tips.html", "planner.html", "map.html", "css/style.css", "css/pro.css", "css/yogi.css", "css/font.css", "css/map.css", "js/theme.js", "js/data.js", "js/app.js", "js/home.js", "js/map-data.js", "js/regions.js", "js/food.js", "js/festival.js", "js/tips.js", "js/planner.js", "js/story.js", "js/mapx.js", "manifest.webmanifest", "images/favicon.svg", "images/icon-192.png"];
 
 self.addEventListener("install", function (e) {
   /* 설치할 때도 브라우저 캐시를 건너뛰고 서버에서 새로 받음 */
