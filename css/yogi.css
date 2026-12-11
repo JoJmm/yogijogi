@@ -2181,3 +2181,17 @@ body.home .site-header .tool-btn:hover { background: rgba(0, 0, 0, 0.4); }
 .vp-ver { margin-top: 10px; color: var(--muted); font-size: 12px; text-align: center; }
 .vp-ver a, .site-footer .ver a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .site-footer .ver { opacity: 0.8; }
+
+/* 홈 지도 창 : 새 입체 지도로 가는 버튼 */
+.sheet-link {
+  margin: 0 10px 0 auto;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--spruce) 40%, transparent);
+  border-radius: 999px;
+  color: var(--spruce);
+  font: 600 13px var(--font-title);
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.sheet-link:hover, .sheet-link:focus-visible { background: var(--spruce); color: #fff; }
+[data-theme="dark"] .sheet-link { border-color: rgba(255, 255, 255, 0.3); color: #fff; }

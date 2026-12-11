@@ -49,6 +49,7 @@
     '<g class="mx-depth" aria-hidden="true"><g class="d4">' + depth + '</g><g class="d3">' + depth + '</g><g class="d2">' + depth + '</g><g class="d1">' + depth + '</g></g>' +
     '<g class="mx-land">' + land + '</g>' +
     '<g class="mx-lights" aria-hidden="true">' + lights + '</g>' +
+    '<text class="mx-isle" x="521" y="119" aria-hidden="true">울릉도</text>' +
     '<g class="mx-anchors" aria-hidden="true">' + anchors + '</g>';
 
   /* 권역별 영역 (확대할 범위) : 권역 육지 전체 + 여유 (인천 먼 섬은 빼고 계산) */
@@ -75,7 +76,8 @@
       var len = path.getTotalLength(), n = Math.max(12, Math.min(60, Math.round(len / 25)));
       for (var j = 0; j < n; j++) {
         var q = path.getPointAtLength(len * j / n);
-        if (!(area && area.id === "incheon")) pts.push({ x: q.x, y: q.y });
+        /* 인천 먼 섬과 울릉도는 권역 확대 범위에서 빼서 본토가 크게 보이게 */
+        if (!(area && area.id === "incheon") && q.x < 480) pts.push({ x: q.x, y: q.y });
         ALLPTS.push({ x: q.x, y: q.y });
       }
     });
@@ -89,6 +91,27 @@
     c.setAttribute("cx", R[k].cx.toFixed(1)); c.setAttribute("cy", R[k].cy.toFixed(1)); c.setAttribute("r", "0.6");
     svg.querySelector(".mx-anchors").appendChild(c);
   });
+
+  /* 권역 이름표 (휴대폰 전국 화면 : 마우스를 올릴 수 없으니 이름을 보여 주고 한 번에 들어가게) */
+  var NAMEPOS = { seoul: [160, 133], gangwon: [276, 112], chungcheong: [182, 244], jeolla: [158, 402], gyeongsang: [306, 318], jeju: [111, 612] };
+  ORDER.forEach(function (k) {
+    var c = document.createElementNS(NS, "circle");
+    c.setAttribute("class", "mx-na"); c.setAttribute("data-r", k);
+    c.setAttribute("cx", NAMEPOS[k][0]); c.setAttribute("cy", NAMEPOS[k][1]); c.setAttribute("r", "0.6");
+    svg.querySelector(".mx-anchors").appendChild(c);
+  });
+  var nameBox = document.createElement("div");
+  nameBox.className = "mx-names";
+  nameBox.innerHTML = ORDER.map(function (k) { return '<button type="button" class="mx-name" data-r="' + k + '" tabindex="-1">' + esc(R[k].name) + '</button>'; }).join("");
+  stageEl.appendChild(nameBox);
+  function placeNames() {
+    if (state.stage !== "nation" || !isNarrow()) return;
+    $all(".mx-name", nameBox).forEach(function (b) {
+      var q = screenOf('.mx-na[data-r="' + b.getAttribute("data-r") + '"]');
+      if (q) { b.style.left = q.x + "px"; b.style.top = q.y + "px"; }
+    });
+  }
+  nameBox.addEventListener("click", function (e) { var b = e.target.closest(".mx-name"); if (b) go("#" + b.getAttribute("data-r")); });
 
   /* 여행지 핀 (HTML 버튼 : 확대해도 크기가 그대로) */
   var pinBox = document.createElement("div");
@@ -143,7 +166,7 @@
     return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
   }
   /* 기울인 상태에서 점들이 정해진 칸에 꽉 차도록 viewBox를 찾음 (몇 번 고쳐 가며 맞춤) */
-  function fit3D(pts, area, stage, fill) {
+  function fit3D(pts, area, stage, fill, alignRight) {
     fill = fill || 1;
     var t = tiltFor(stage), S = { w: area.sw, h: area.sh };
     var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -159,12 +182,17 @@
       v.x -= (dx * Math.cos(rz) + dy * Math.sin(rz)) / sc;
       v.y -= (-dx * Math.sin(rz) + dy * Math.cos(rz)) / sc;
     }
+    /* 권역이 좁고 길쭉해서 옆이 남으면, 오른쪽 안내 창 쪽으로 붙여서 가운데가 비지 않게 */
+    if (alignRight) {
+      var Q = projBox(pts, v, t, S), gap = (area.x + area.w - 90) - (Q.x + Q.w), sc2 = S.w / v.w * t.s;
+      if (gap > 0) { v.x -= gap * Math.cos(rz) / sc2; v.y += gap * Math.sin(rz) / sc2; }
+    }
     return v;
   }
   function square(p, z) { var q = pt(p); return [{ x: q.x - z / 2, y: q.y - z / 2 }, { x: q.x + z / 2, y: q.y - z / 2 }, { x: q.x - z / 2, y: q.y + z / 2 }, { x: q.x + z / 2, y: q.y + z / 2 }]; }
   function target(stage) {
     if (stage === "nation") return fit3D(ALLPTS, freeArea(false), "nation", 0.96);
-    if (stage === "region") return fit3D(R[state.region].pts, freeArea(true), "region", isNarrow() ? 0.86 : 0.74);
+    if (stage === "region") return fit3D(R[state.region].pts, freeArea(true), "region", isNarrow() ? 0.86 : 0.8, !isNarrow());
     var p = placeById(state.place), r = R[p.region], z = Math.min(r.box.w, r.box.h) * 0.45;
     return fit3D(square(p, z), freeArea(true), "place");
   }
@@ -174,6 +202,7 @@
     svg.setAttribute("viewBox", v.x.toFixed(2) + " " + v.y.toFixed(2) + " " + v.w.toFixed(2) + " " + v.h.toFixed(2));
     /* 가까이 갈수록 두께가 너무 두꺼워지지 않게 */
     svg.style.setProperty("--dz", Math.pow(v.w / 544, 0.65).toFixed(3));
+    svg.style.setProperty("--fs", (v.w / Math.max(1, stageEl.clientWidth)).toFixed(4));
     placePins();
   }
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -195,8 +224,8 @@
     return { x: r.left + r.width / 2 - s.left, y: r.top + r.height / 2 - s.top };
   }
   function placePins() {
-    if (state.stage === "nation") return;
-    var list = [], W = stageEl.clientWidth;
+    if (state.stage === "nation") { placeNames(); return; }
+    var list = [], fa = freeArea(true), W = isNarrow() ? stageEl.clientWidth : fa.x + fa.w + 16;
     $all(".mx-pin", pinBox).forEach(function (b) {
       if (b.getAttribute("data-r") !== state.region) return;
       var q = screenOf('.mx-a[data-p="' + b.getAttribute("data-p") + '"]');
@@ -383,6 +412,7 @@
 
   /* ---------- 이벤트 ---------- */
   var lastPointer = "mouse";
+  svg.addEventListener("mousedown", function (e) { if (!e.target.closest(".mx-r")) e.preventDefault(); });
   svg.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType || "mouse"; });
   svg.addEventListener("pointerover", function (e) {
     var g = e.target.closest(".mx-r"); if (!g || e.pointerType !== "mouse") return;
@@ -469,6 +499,12 @@
     if (!start) return;
     (function loop(now) { placePins(); if (now < trackUntil) requestAnimationFrame(loop); else trackUntil = 0; })(performance.now());
   }
+
+  /* 다크 모드를 켜고 끌 때 헤더 모양도 맞춤 */
+  var hdr = document.querySelector(".site-header");
+  function syncHeader() { if (hdr) hdr.classList.toggle("scrolled", document.documentElement.getAttribute("data-theme") !== "dark"); }
+  new MutationObserver(syncHeader).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  syncHeader();
 
   /* ---------- 시작 ---------- */
   applyTilt("nation");

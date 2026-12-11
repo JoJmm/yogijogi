@@ -64,7 +64,8 @@ body.mapx-page .site-header { color: #fff; }
 .mx-stage:not([data-stage="nation"]) .mx-sea text { opacity: 0; }
 
 /* 지도 두께 */
-.mx-depth path { stroke-width: 1.4px; stroke-linejoin: round; }
+/* 겹마다 내려간 거리만큼 선을 두껍게 해서 작은 섬도 층층이 떨어져 보이지 않고 한 덩어리 벽이 되게 */
+.mx-depth path { stroke-width: calc(var(--dz, 1) * 2.8px); stroke-linejoin: round; }
 .mx-depth .d1 { transform: translateY(calc(var(--dz, 1) * 2px)); fill: #8F876F; stroke: #8F876F; }
 .mx-depth .d2 { transform: translateY(calc(var(--dz, 1) * 4px)); fill: #6D6753; stroke: #6D6753; }
 .mx-depth .d3 { transform: translateY(calc(var(--dz, 1) * 6px)); fill: #4C4A3A; stroke: #4C4A3A; }
@@ -100,6 +101,10 @@ body.mapx-page .site-header { color: #fff; }
 @keyframes mxTwinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 
 .mx-anchors circle { fill: transparent; pointer-events: none; }
+
+/* 울릉도 이름 (화면에서 늘 12px 정도로) */
+.mx-isle { fill: rgba(255, 255, 255, 0.5); font-family: var(--font-title); font-size: calc(var(--fs, 1) * 12px); letter-spacing: 0.08em; text-anchor: middle; pointer-events: none; transition: opacity 0.5s; }
+.mx-stage[data-stage="place"] .mx-isle { opacity: 0; }
 
 /* ---------- 권역 카드 (마우스를 올리면) ---------- */
 .mx-card {
@@ -399,6 +404,27 @@ body.mapx-page .site-header { color: #fff; }
 .mx-noscript { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; padding: 24px; text-align: center; }
 .mx-noscript a { color: #EFD0CA; text-decoration: underline; }
 
+/* ---------- 권역 이름 (휴대폰 전국 화면) ---------- */
+.mx-names { display: none; }
+@media (max-width: 760px) {
+  .mx-names { position: absolute; inset: 0; z-index: 4; display: block; pointer-events: none; }
+  .mx-name {
+    position: absolute;
+    padding: 4px 10px;
+    border: 1px solid rgba(23, 59, 41, 0.25);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    color: #173B29;
+    font: 600 13px var(--font-title);
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    transition: opacity 0.4s;
+  }
+  .mx-stage:not([data-stage="nation"]) .mx-name { opacity: 0; pointer-events: none; }
+}
+
 /* ---------- 휴대폰 ---------- */
 @media (max-width: 760px) {
   .mx-panel {
@@ -432,3 +458,82 @@ body.mapx-page .site-header { color: #fff; }
   .mx-place.open.kb .mx-photo img { animation: none; transform: none; }
 }
 html[data-motion="reduce"] .mx-place.open.kb .mx-photo img { transform: none; }
+
+/* 초점 테두리 : 바다(지도 전체)에는 안 생기게 */
+.mx-map:focus, .mx-map:focus-visible { outline: none; }
+
+/* =========================================================
+   밝은 화면 (다크 모드 OFF) : 낮 바다
+   ========================================================= */
+html:not([data-theme="dark"]) body.mapx-page { background: #CFE4EF; }
+html:not([data-theme="dark"]) body.mapx-page .site-header { color: var(--heading); }
+html:not([data-theme="dark"]) .mapx { color: #173B29; }
+html:not([data-theme="dark"]) .mx-sky {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 44%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #D7EAF3 0%, #B5D5E6 55%, #8FBCD4 100%);
+}
+html:not([data-theme="dark"]) .mx-sky::after { background-image: radial-gradient(rgba(20, 80, 120, 0.16) 1px, transparent 1.2px); opacity: 0.8; }
+html:not([data-theme="dark"]) .mx-tilt::before { background: radial-gradient(ellipse at 50% 50%, rgba(20, 60, 90, 0.35) 0%, rgba(20, 60, 90, 0) 70%); }
+html:not([data-theme="dark"]) .mx-sea text { fill: rgba(20, 80, 120, 0.38); }
+html:not([data-theme="dark"]) .mx-isle { fill: rgba(20, 70, 100, 0.7); }
+html:not([data-theme="dark"]) .mx-depth .d1 { fill: #B9B09A; stroke: #B9B09A; }
+html:not([data-theme="dark"]) .mx-depth .d2 { fill: #9F977F; stroke: #9F977F; }
+html:not([data-theme="dark"]) .mx-depth .d3 { fill: #837D69; stroke: #837D69; }
+html:not([data-theme="dark"]) .mx-depth .d4 { fill: #5F7581; stroke: #5F7581; }
+html:not([data-theme="dark"]) .mx-r path { fill: #F1EADB; stroke: #B9AE96; }
+html:not([data-theme="dark"]) .mx-r.hover path,
+html:not([data-theme="dark"]) .mx-r:focus-visible path { fill: #F3CFC6; }
+html:not([data-theme="dark"]) .mx-r.on path { fill: #F6F0E2; }
+html:not([data-theme="dark"]) .mx-r.dim path { fill: #CBD8DC; stroke: #AFC0C6; }
+html:not([data-theme="dark"]) .mx-r.dim.hover path { fill: #B7CACF; }
+html:not([data-theme="dark"]) .mx-light { fill: #E8893A; }
+html:not([data-theme="dark"]) .mx-light .halo { fill: rgba(232, 137, 58, 0.25); }
+html:not([data-theme="dark"]) .mx-hint { color: rgba(16, 50, 70, 0.78); }
+
+/* 권역 카드 */
+html:not([data-theme="dark"]) .mx-card { border-color: rgba(33, 78, 52, 0.16); background: rgba(255, 255, 255, 0.95); box-shadow: 0 18px 40px rgba(20, 60, 90, 0.22); }
+html:not([data-theme="dark"]) .mx-ck { color: #B5523F; }
+html:not([data-theme="dark"]) .mx-cm > b { border-right-color: rgba(33, 78, 52, 0.18); color: #173B29; }
+html:not([data-theme="dark"]) .mx-cm strong { color: #173B29; }
+html:not([data-theme="dark"]) .mx-cm small { color: #5E6B63; }
+html:not([data-theme="dark"]) .mx-cgo { border-color: rgba(33, 78, 52, 0.45); color: #214E34; }
+html:not([data-theme="dark"]) .mx-cgo:hover, html:not([data-theme="dark"]) .mx-cgo:focus-visible { background: #214E34; color: #fff; }
+
+/* 권역 안내 창 */
+html:not([data-theme="dark"]) .mx-panel { border-color: rgba(33, 78, 52, 0.12); background: rgba(255, 255, 255, 0.9); box-shadow: 0 30px 60px rgba(20, 60, 90, 0.2); color: #173B29; }
+html:not([data-theme="dark"]) .mx-k { color: #B5523F; }
+html:not([data-theme="dark"]) .mx-h,
+html:not([data-theme="dark"]) .mx-stats dd { color: #173B29; }
+html:not([data-theme="dark"]) .mx-stats { border-color: rgba(33, 78, 52, 0.15); }
+html:not([data-theme="dark"]) .mx-stats div + div { border-left-color: rgba(33, 78, 52, 0.15); }
+html:not([data-theme="dark"]) .mx-stats dt { color: #66736B; }
+html:not([data-theme="dark"]) .mx-desc { color: #3D4A42; }
+html:not([data-theme="dark"]) .mx-sub { color: #7B867F; }
+html:not([data-theme="dark"]) .mx-list button { background: rgba(33, 78, 52, 0.05); color: #173B29; }
+html:not([data-theme="dark"]) .mx-list button i { background: #C8604F; }
+html:not([data-theme="dark"]) .mx-list small { color: #66736B; }
+html:not([data-theme="dark"]) .mx-list em { color: rgba(23, 59, 41, 0.4); }
+html:not([data-theme="dark"]) .mx-list button:hover,
+html:not([data-theme="dark"]) .mx-list button.hl,
+html:not([data-theme="dark"]) .mx-list button:focus-visible { border-color: rgba(200, 96, 79, 0.4); background: rgba(239, 208, 202, 0.4); }
+html:not([data-theme="dark"]) .mx-list button:hover em,
+html:not([data-theme="dark"]) .mx-list button.hl em { color: #C8604F; }
+html:not([data-theme="dark"]) .mx-food { border-color: rgba(33, 78, 52, 0.18); color: #173B29; }
+html:not([data-theme="dark"]) .mx-food:hover { background: rgba(33, 78, 52, 0.06); }
+html:not([data-theme="dark"]) .mx-fests li { border-bottom-color: rgba(33, 78, 52, 0.14); }
+html:not([data-theme="dark"]) .mx-fests small { color: #66736B; }
+html:not([data-theme="dark"]) .mx-btn.line { border-color: rgba(33, 78, 52, 0.35); color: #173B29; }
+html:not([data-theme="dark"]) .mx-btn.line:hover { border-color: #214E34; background: rgba(33, 78, 52, 0.06); color: #173B29; }
+html:not([data-theme="dark"]) .mx-btn { border-color: #214E34; background: #214E34; color: #fff; }
+html:not([data-theme="dark"]) .mx-btn:hover { background: #173B29; color: #fff; }
+
+/* 핀 이름표는 바다 위에서도 잘 보이게 짙은 초록 */
+html:not([data-theme="dark"]) .mx-pin span { border-color: rgba(255, 255, 255, 0.5); background: rgba(23, 59, 41, 0.9); }
+
+/* 어두운 화면도 조금 덜 어둡게 */
+[data-theme="dark"] .mx-sky {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 46%, rgba(52, 104, 76, 0.6) 0%, rgba(14, 31, 23, 0) 72%),
+    radial-gradient(ellipse at 50% 120%, #15301F 0%, #0B1A12 60%);
+}

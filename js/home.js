@@ -100,12 +100,12 @@
       p.setAttribute("data-name", a.name);
       groups[a.group].appendChild(p);
     });
-    /* 권역 이름표 : 그룹 영역 가운데에 */
+    /* 권역 이름표 : 육지 넓이의 무게중심에 (섬이나 울릉도 때문에 한쪽으로 쏠리지 않게, 미리 계산해 둔 값) */
+    var LABEL = { seoul: [160, 133], gangwon: [276, 112], chungcheong: [182, 244], jeolla: [158, 402], gyeongsang: [306, 318], jeju: [111, 612] };
     Object.keys(groups).forEach(function (k) {
-      var bb = groups[k].getBBox(), t = document.createElementNS(NS, "text");
-      var off = { seoul: [-6, 4], gyeongsang: [10, -8], jeolla: [-8, -8], jeju: [0, 3], gangwon: [6, 6], chungcheong: [-6, 2] }[k] || [0, 0];
-      t.setAttribute("x", bb.x + bb.width / 2 + off[0]);
-      t.setAttribute("y", bb.y + bb.height / 2 + off[1]);
+      var bb = groups[k].getBBox(), t = document.createElementNS(NS, "text"), pos = LABEL[k] || [bb.x + bb.width / 2, bb.y + bb.height / 2];
+      t.setAttribute("x", pos[0]);
+      t.setAttribute("y", pos[1]);
       t.setAttribute("class", "map-label");
       t.textContent = D.regions[k].name;
       svg.appendChild(t);
@@ -133,14 +133,22 @@
         }).join("") + '</ul>' +
         (fs.length ? '<p class="md-food"><b>이 지역 음식</b> ' + fs.map(function (f) { return '<a href="food.html#food-' + f.id + '" data-key="food:' + f.id + '">' + esc(f.name) + '</a>'; }).join("") + '</p>' : "") +
         '<a class="btn btn-primary md-more" href="regions.html#' + k + '">' + esc(R.name) + ' 여행지 자세히 보기</a>';
+      /* 휴대폰은 설명이 지도 아래에 있어서, 누른 게 보이도록 설명까지 내려 줌 */
+      if (scrollToDetail && innerWidth <= 760) {
+        var d = $(".map-detail");
+        if (d) d.scrollIntoView({ behavior: window.KTGReduceMotion && window.KTGReduceMotion() ? "auto" : "smooth", block: "start" });
+      }
+      scrollToDetail = false;
     };
+    var scrollToDetail = false;
 
     $all(".map-group").forEach(function (g) {
       var k = g.getAttribute("data-group");
-      g.addEventListener("click", function () { select(k); });
+      g.addEventListener("click", function () { scrollToDetail = true; tip.hidden = true; select(k); });
       g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(k); } });
     });
-    svg.addEventListener("mousemove", function (e) {
+    svg.addEventListener("pointermove", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") { tip.hidden = true; return; }
       var p = e.target.closest && e.target.closest("path");
       if (!p) { tip.hidden = true; return; }
       var g = p.parentNode.getAttribute("data-group"), r = box.getBoundingClientRect();
@@ -149,7 +157,7 @@
       tip.style.top = (e.clientY - r.top + 14) + "px";
       tip.hidden = false;
     });
-    svg.addEventListener("mouseleave", function () { tip.hidden = true; });
+    svg.addEventListener("pointerleave", function () { tip.hidden = true; });
     /* 여행지·음식을 누르면 페이지 이동 대신 자세히 보기 화면으로 */
     $(".map-detail").addEventListener("click", function (e) {
       var a = e.target.closest("a[data-key]");
